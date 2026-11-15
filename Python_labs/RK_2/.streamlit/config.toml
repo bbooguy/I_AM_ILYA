@@ -1,0 +1,6 @@
+[theme]
+base = "dark"
+primaryColor = "#FF922B"
+
+[theme.dark]
+primaryColor = "#FF922B"
