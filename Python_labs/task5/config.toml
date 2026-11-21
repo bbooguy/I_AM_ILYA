@@ -1,0 +1,23 @@
+[modules]
+enabled = ["persistence", "auth", "accounts", "deposits", "withdrawals", "transfers", "reports", "notifications", "limits", "fraud_control", "fees", "bonus_points", "audit_log"]
+
+[storage]
+backend = "sqlite"
+path = "bank.sqlite3"
+
+[auth]
+# Для локального учебного сценария задайте логин до регистрации.
+admin_login = ""
+
+[notifications]
+channels = ["log", "email", "sms"]
+
+[fees]
+percent = 1
+
+[limits]
+daily = 100000
+monthly = 300000
+
+[fraud]
+threshold = 50000

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "task5-modular-bank"
+version = "1.0.0"
+requires-python = ">=3.11"
+
+[project.entry-points."task5.bank"]
+persistence = "bank_modules.persistence:Plugin"
+auth = "bank_modules.auth:Plugin"
+accounts = "bank_modules.accounts:Plugin"
+deposits = "bank_modules.deposits:Plugin"
+withdrawals = "bank_modules.withdrawals:Plugin"
+transfers = "bank_modules.transfers:Plugin"
+fees = "bank_modules.fees:Plugin"
+limits = "bank_modules.limits:Plugin"
+fraud_control = "bank_modules.fraud_control:Plugin"
+bonus_points = "bank_modules.bonus_points:Plugin"
+notifications = "bank_modules.notifications:Plugin"
+audit_log = "bank_modules.audit_log:Plugin"
+reports = "bank_modules.reports:Plugin"
+
+[tool.setuptools]
+py-modules = ["core", "main"]
+packages = ["bank_modules"]
