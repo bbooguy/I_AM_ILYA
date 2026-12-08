@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Задачи отдела</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">▥</span><span>Задачи отдела</span></div>
+      <nav aria-label="Разделы">
+        <button type="button" class="nav-button" data-view="tasks" aria-current="page"><span aria-hidden="true">▤</span> Задачи</button>
+        <button type="button" class="nav-button" data-view="notifications"><span aria-hidden="true">◈</span> Уведомления</button>
+        <button type="button" class="nav-button" data-view="audit"><span aria-hidden="true">◎</span> Журнал аудита</button>
+      </nav>
+      <a class="api-link" href="/docs">Swagger API <span aria-hidden="true">↗</span></a>
+    </aside>
+    <main>
+      <header class="page-header">
+        <h1 id="page-title">Задачи</h1>
+        <button class="primary" id="create-button" type="button"><span aria-hidden="true">+</span> Новая задача</button>
+      </header>
+      <p class="feedback" id="report" role="status" hidden></p>
+      <section id="metrics" class="metrics" aria-label="Сводка по задачам"></section>
+      <section class="workspace" aria-label="Рабочая область">
+        <div class="workspace-heading"><h2 id="list-title">Все задачи</h2><span id="result-count"></span></div>
+        <form class="filters" id="filters" aria-label="Фильтры"></form>
+        <div id="results" class="results" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-frame">
+      <header class="dialog-heading">
+        <h2 id="dialog-title"></h2>
+        <form method="dialog"><button class="quiet close-button" aria-label="Закрыть">×</button></form>
+      </header>
+      <div id="dialog-content"></div>
+      <p class="feedback" id="dialog-error" role="alert" hidden></p>
+    </div>
+  </dialog>
+</body>
+</html>

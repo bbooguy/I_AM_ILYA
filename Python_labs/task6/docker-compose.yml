@@ -1,0 +1,72 @@
+x-healthcheck: &service-health
+  test:
+    - CMD
+    - python
+    - -c
+    - "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ['SERVICE_PORT'] + '/health', timeout=2).close()"
+  interval: 5s
+  timeout: 3s
+  retries: 5
+  start_period: 5s
+
+services:
+  task:
+    build:
+      context: .
+      dockerfile: task_service/Dockerfile
+    environment:
+      SERVICE_PORT: ${TASK_PORT:?copy .env.example to .env}
+      TASK_DATA_PATH: ${TASK_DATA_PATH:?copy .env.example to .env}
+      NOTIFICATION_URL: ${NOTIFICATION_URL:?copy .env.example to .env}
+      AUDIT_URL: ${AUDIT_URL:?copy .env.example to .env}
+      EVENT_TIMEOUT_SECONDS: ${EVENT_TIMEOUT_SECONDS:?copy .env.example to .env}
+      DEADLINE_WINDOW_HOURS: ${DEADLINE_WINDOW_HOURS:?copy .env.example to .env}
+      DEADLINE_SCAN_SECONDS: ${DEADLINE_SCAN_SECONDS:?copy .env.example to .env}
+      DEPARTMENT_MANAGERS_JSON: ${DEPARTMENT_MANAGERS_JSON:?copy .env.example to .env}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${TASK_HOST_PORT:-${TASK_PORT}}:${TASK_PORT}"
+    volumes:
+      - task_data:/data
+    depends_on:
+      notification:
+        condition: service_healthy
+      audit:
+        condition: service_healthy
+    healthcheck: *service-health
+    networks: [bank_net]
+
+  notification:
+    build:
+      context: .
+      dockerfile: notification_service/Dockerfile
+    environment:
+      SERVICE_PORT: ${NOTIFICATION_PORT:?copy .env.example to .env}
+      NOTIFICATION_DATA_PATH: ${NOTIFICATION_DATA_PATH:?copy .env.example to .env}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${NOTIFICATION_HOST_PORT:-${NOTIFICATION_PORT}}:${NOTIFICATION_PORT}"
+    volumes:
+      - notification_data:/data
+    healthcheck: *service-health
+    networks: [bank_net]
+
+  audit:
+    build:
+      context: .
+      dockerfile: audit_service/Dockerfile
+    environment:
+      SERVICE_PORT: ${AUDIT_PORT:?copy .env.example to .env}
+      AUDIT_DATA_PATH: ${AUDIT_DATA_PATH:?copy .env.example to .env}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${AUDIT_HOST_PORT:-${AUDIT_PORT}}:${AUDIT_PORT}"
+    volumes:
+      - audit_data:/data
+    healthcheck: *service-health
+    networks: [bank_net]
+
+volumes:
+  task_data:
+  notification_data:
+  audit_data:
+
+networks:
+  bank_net:
