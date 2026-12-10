@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /Users/user/Documents/Codex/2026-12-10/new-chat/work/task7-env/bin/python
+rootdir: /Users/user/I_AM_ILYA/Python_labs/task7
+plugins: cov-7.1.0
+collecting ... collected 26 items
+
+tests/test_pytest.py::test_capitalize_words[lowercase] PASSED            [  3%]
+tests/test_pytest.py::test_capitalize_words[mixed-case] PASSED           [  7%]
+tests/test_pytest.py::test_capitalize_words[empty] PASSED                [ 11%]
+tests/test_pytest.py::test_capitalize_words[whitespace] PASSED           [ 15%]
+tests/test_pytest.py::test_is_palindrome[simple] PASSED                  [ 19%]
+tests/test_pytest.py::test_is_palindrome[phrase] PASSED                  [ 23%]
+tests/test_pytest.py::test_is_palindrome[non-palindrome] PASSED          [ 26%]
+tests/test_pytest.py::test_is_palindrome[empty] PASSED                   [ 30%]
+tests/test_pytest.py::test_is_palindrome[mixed-case] PASSED              [ 34%]
+tests/test_pytest.py::test_word_count[repeated-words] PASSED             [ 38%]
+tests/test_pytest.py::test_word_count[case-and-punctuation] PASSED       [ 42%]
+tests/test_pytest.py::test_word_count[empty] PASSED                      [ 46%]
+tests/test_pytest.py::test_word_count_rejects_number PASSED              [ 50%]
+tests/test_pytest.py::test_word_count_counts_repeated_words_in_long_text PASSED [ 53%]
+tests/test_pytest.py::test_long_text_is_not_palindrome PASSED            [ 57%]
+tests/test_pytest.py::test_greeting[morning] PASSED                      [ 61%]
+tests/test_pytest.py::test_greeting[start-of-day] PASSED                 [ 65%]
+tests/test_pytest.py::test_greeting[end-of-day] PASSED                   [ 69%]
+tests/test_pytest.py::test_greeting[start-of-evening] PASSED             [ 73%]
+tests/test_pytest.py::test_get_quote_returns_text PASSED                 [ 76%]
+tests/test_pytest.py::test_get_quote_propagates_http_error PASSED        [ 80%]
+tests/test_unittest.py::TestIsPalindrome::test_empty_string PASSED       [ 84%]
+tests/test_unittest.py::TestIsPalindrome::test_mixed_case PASSED         [ 88%]
+tests/test_unittest.py::TestIsPalindrome::test_non_palindrome PASSED     [ 92%]
+tests/test_unittest.py::TestIsPalindrome::test_phrase_with_spaces_and_punctuation PASSED [ 96%]
+tests/test_unittest.py::TestIsPalindrome::test_simple_palindrome PASSED  [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.7-final-0 _______________
+
+Name            Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------
+text_utils.py      27      0     10      0   100%
+-----------------------------------------------------------
+TOTAL              27      0     10      0   100%
+Required test coverage of 90% reached. Total coverage: 100.00%
+============================== 26 passed in 0.13s ==============================
