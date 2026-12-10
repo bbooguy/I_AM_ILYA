@@ -26,4 +26,4 @@ python -m unittest discover -s tests -p test_unittest.py -v
 python -m pytest -v --cov=text_utils --cov-branch --cov-report=term-missing --cov-fail-under=90
 ```
 
-Описание реализации и этапы TDD приведены в [отчёте](otchet.md). Вывод последнего прогона сохранён в [coverage.txt](coverage.txt).
+Описание реализации и этапы TDD приведены в [отчёте](Отчёт.md). Вывод последнего прогона сохранён в [coverage.txt](coverage.txt).
