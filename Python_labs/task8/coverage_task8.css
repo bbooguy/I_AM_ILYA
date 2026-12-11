@@ -230,3 +230,12 @@ label[for="help_panel_state"]:focus-within {
     padding: 0;
     color: #435976;
 }
+
+#source p .t { color: #23322d; }
+#source p.run.show_run .t { background: #dceedd; }
+#source p.run.show_run .t:hover { background: #cce4ce; }
+#source p .t .str, #source p .t .fst { color: #075595; }
+#source p .t:hover { background: #e7ece5; }
+
+#source p .t { background: #fffbf1; }
+#source p.run.show_run .t { background: #dceedd; }

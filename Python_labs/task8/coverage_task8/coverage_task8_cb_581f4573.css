@@ -1,0 +1,241 @@
+html {
+    color-scheme: light;
+    background: #f6f2e9;
+}
+
+body {
+    background: #f6f2e9;
+    color: #23322d;
+    font-family: system-ui, sans-serif;
+    padding-bottom: 1.5rem;
+}
+
+header {
+    background: #193b30;
+    border-bottom: 4px solid #bc8226;
+    color: #fff8df;
+}
+
+header .content,
+footer .content {
+    max-width: 74rem;
+    margin-inline: auto;
+}
+
+header h1 {
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    letter-spacing: -.025em;
+}
+
+header .pc_cov {
+    color: #ffcf74;
+}
+
+header p.text,
+header a.nav,
+#filter_container label {
+    color: #f3ead4;
+}
+
+header h2 .button,
+#keyboard_icon {
+    background: #294d3f;
+    border: 1px solid #749084;
+    border-radius: .4rem;
+    color: #fff8df;
+    font-style: normal;
+    padding: .3em .65em;
+}
+
+header h2 .button.current {
+    background: #ffcf74;
+    border-color: #ffcf74;
+    color: #263c30;
+}
+
+#keyboard_icon {
+    cursor: pointer;
+    display: inline-block;
+    font-size: .85rem;
+    margin: 0;
+}
+
+#filter_container #filter {
+    background: #fffbf1;
+    border: 1px solid #b6a987;
+    border-radius: .4rem;
+    color: #23322d;
+}
+
+#index {
+    margin: 1.5rem auto;
+    max-width: 74rem;
+    overflow-x: auto;
+    padding: 0 1rem .5rem;
+}
+
+#index table.index {
+    background: #fffbf1;
+    border: 1px solid #d5c9ad;
+    border-radius: .7rem;
+    margin: 0;
+    width: 100%;
+}
+
+#index td,
+#index th,
+#index td.name {
+    padding: .5rem .7rem;
+}
+
+#index th,
+#index tr.grouphead th {
+    background: #e5eee4;
+    border-color: #c6d6c5;
+    color: #244333;
+    font-style: normal;
+}
+
+#index td {
+    border-color: #e6decb;
+}
+
+#index tbody tr:nth-child(even) {
+    background: #f5f4e9;
+}
+
+#index tr.region:hover,
+#index th:hover,
+#index th[aria-sort="ascending"],
+#index th[aria-sort="descending"] {
+    background: #f4e5c4;
+}
+
+#index tr.total td,
+#index tr.total_dynamic td {
+    background: #e5eee4;
+    color: #244333;
+}
+
+#source {
+    background: #fffbf1;
+    color: #23322d;
+}
+
+footer .content {
+    color: #43584e;
+}
+
+a:focus-visible,
+label[for="help_panel_state"]:focus-within {
+    outline: 2px solid #bc8226;
+    outline-offset: 3px;
+}
+
+.task8-overview {
+    margin: 0;
+    background: #edf2f7;
+    color: #182e47;
+    font: 16px/1.5 system-ui, sans-serif;
+}
+
+.task8-overview main {
+    box-sizing: border-box;
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 1.25rem;
+}
+
+.task8-overview h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+}
+
+.task8-overview main > p {
+    margin: .7rem 0 1.5rem;
+    color: #435976;
+}
+
+.task8-overview .coverage-stats,
+.task8-overview .coverage-modules {
+    display: grid;
+    gap: .85rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+}
+
+.task8-overview .coverage-stats {
+    margin: 0 0 1.6rem;
+}
+
+.task8-overview .coverage-stats div {
+    padding: .8rem 1.15rem;
+    background: #193955;
+    border-radius: .55rem;
+    color: #fff;
+}
+
+.task8-overview dt {
+    font-size: .9rem;
+}
+
+.task8-overview dd {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.task8-overview section {
+    background: #fff;
+    border: 1px solid #d5dfe9;
+    border-top: 3px solid #cbad6b;
+    border-radius: .55rem;
+    padding: .85rem 1.05rem 1.05rem;
+}
+
+.task8-overview h2 {
+    margin: 0 0 .45rem;
+    font-size: 1.05rem;
+}
+
+.task8-overview ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.task8-overview li {
+    padding: .45rem 0;
+}
+
+.task8-overview li + li {
+    border-top: 1px solid #e4e9ef;
+}
+
+.task8-overview li span {
+    display: block;
+    font-size: .82rem;
+    color: #435976;
+}
+
+.task8-overview a {
+    color: #1d5b8f;
+    overflow-wrap: anywhere;
+}
+
+.task8-overview footer {
+    margin: 1rem 0 0;
+    padding: 0;
+    color: #435976;
+}
+
+#source p .t { color: #23322d; }
+#source p.run.show_run .t { background: #dceedd; }
+#source p.run.show_run .t:hover { background: #cce4ce; }
+#source p .t .str, #source p .t .fst { color: #075595; }
+#source p .t:hover { background: #e7ece5; }
+
+#source p .t { background: #fffbf1; }
+#source p.run.show_run .t { background: #dceedd; }
