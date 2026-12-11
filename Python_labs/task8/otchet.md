@@ -144,35 +144,35 @@ Required test coverage of 90% reached. Total coverage: 100.00%
 
 На начальной странице видны группы модулей, 318 исполненных строк и 48 пройденных ветвей. Переход «Таблица coverage.py» открывает список файлов с фильтром.
 
-![Карта модулей после открытия отчёта](screenshots/05-coverage-overview.jpg)
+![Карта модулей после открытия отчёта](screenshots/05-coverage-overview-checked.jpg)
 
 ### Поиск одного файла
 
 В поле фильтра введено `account.py`. В списке остался `bank/models/account.py`. Итоговая строка пересчиталась для этой выборки: 105 инструкций и 22 ветви.
 
-![Фильтр оставил только account.py](screenshots/06-coverage-filter.jpg)
+![Фильтр оставил только account.py](screenshots/06-coverage-filter-checked.jpg)
 
 ### Скрытие полностью покрытых элементов
 
 При заполненном фильтре включён `hide covered`. Файл исчез из списка, страница показала `No items found using the specified filter.`. После снятия флажка файл снова появился. Это ожидаемое поведение для полностью покрытого файла.
 
-![Включённый hide covered скрывает найденный файл](screenshots/07-coverage-hide.jpg)
+![Включённый hide covered скрывает найденный файл](screenshots/07-coverage-hide-checked.jpg)
 
 ### Переход к коду и подсветка
 
 По ссылке файла открыт исходник. Кнопка `105 run` переключает подсветку выполненных строк. На странице доступны также показатели пропущенных, исключённых и частично выполненных строк.
 
-![Исходник счёта с подсветкой выполнения](screenshots/08-coverage-source.jpg)
+![Исходник счёта с подсветкой выполнения](screenshots/08-coverage-source-checked.jpg)
 
 ### Поиск метода и переход на его строку
 
 Во вкладке `Functions` в фильтр введено `withdraw`. В результатах появились `Account.withdraw` и методы проверки списания разных счетов.
 
-![Поиск методов списания во вкладке Functions](screenshots/09-coverage-functions.jpg)
+![Поиск методов списания во вкладке Functions](screenshots/09-coverage-functions-checked.jpg)
 
 По ссылке `Account.withdraw` выполнен переход к строке 89. В адресе страницы появился якорь `#t89`, а номер строки выделен. Так можно перейти от сводного показателя к конкретному участку реализации.
 
-![Переход к строке метода withdraw](screenshots/10-coverage-method.jpg)
+![Переход к строке метода withdraw](screenshots/10-coverage-method-checked.jpg)
 
 ## Указатель по требованиям
 

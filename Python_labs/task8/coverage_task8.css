@@ -239,3 +239,5 @@ label[for="help_panel_state"]:focus-within {
 
 #source p .t { background: #fffbf1; }
 #source p.run.show_run .t { background: #dceedd; }
+
+#source p.run.run2.show_run .t, #source p.run.run2.show_run .t:hover { background: #e8f1e7; color: #23322d; }
