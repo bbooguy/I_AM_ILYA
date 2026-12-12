@@ -1,0 +1,357 @@
+{
+  "services": {
+    "task": "http://127.0.0.1:18101",
+    "notification": "http://127.0.0.1:18102",
+    "audit": "http://127.0.0.1:18103",
+    "directory": "http://127.0.0.1:18104"
+  },
+  "paths": {
+    "health": "/health",
+    "openapi": "/openapi.json",
+    "tasks": "/tasks",
+    "task": "/tasks/{task_id}",
+    "status": "/tasks/{task_id}/status",
+    "transfer": "/tasks/{task_id}/transfer",
+    "notifications": "/notifications",
+    "audit": "/audit",
+    "read_notification": "/notifications/{id}/read",
+    "login": "/auth/login"
+  },
+  "required_routes": {
+    "task": {
+      "/health": [
+        "get"
+      ],
+      "/tasks": [
+        "get",
+        "post"
+      ],
+      "/tasks/{task_id}": [
+        "get",
+        "patch"
+      ],
+      "/tasks/{task_id}/status": [
+        "patch"
+      ],
+      "/tasks/{task_id}/transfer": [
+        "post"
+      ],
+      "/tasks/{task_id}/comments": [
+        "get",
+        "post"
+      ]
+    },
+    "notification": {
+      "/health": [
+        "get"
+      ],
+      "/notifications": [
+        "get"
+      ],
+      "/notifications/{notification_id}/read": [
+        "post"
+      ],
+      "/events": [
+        "post"
+      ]
+    },
+    "audit": {
+      "/health": [
+        "get"
+      ],
+      "/audit": [
+        "get"
+      ],
+      "/events": [
+        "post"
+      ]
+    },
+    "directory": {
+      "/health": [
+        "get"
+      ],
+      "/auth/login": [
+        "post"
+      ],
+      "/auth/verify": [
+        "get"
+      ],
+      "/departments": [
+        "get"
+      ],
+      "/employees": [
+        "get"
+      ],
+      "/employees/{login}": [
+        "patch"
+      ]
+    }
+  },
+  "task_template": {
+    "description": "HTTP-аудит РК3",
+    "from_department": "Кредитный",
+    "to_department": "Юридический",
+    "assignee": "Исполнитель РК3",
+    "author": "Автор РК3",
+    "priority": "medium"
+  },
+  "status_body": {
+    "actor": "Автор РК3"
+  },
+  "actors": {
+    "author": "Автор РК3",
+    "assignee": "Исполнитель РК3",
+    "outsider": "Чужой РК3",
+    "admin": "admin"
+  },
+  "access_matrix": [
+    {
+      "check": "access.author.create",
+      "role": "author",
+      "operation": "create",
+      "expected": [
+        200,
+        201
+      ]
+    },
+    {
+      "check": "access.author.read",
+      "role": "author",
+      "method": "GET",
+      "path": "task",
+      "expected": [
+        200
+      ]
+    },
+    {
+      "check": "access.assignee.read",
+      "role": "assignee",
+      "method": "GET",
+      "path": "task",
+      "expected": [
+        200
+      ]
+    },
+    {
+      "check": "access.assignee.claim",
+      "role": "assignee",
+      "method": "PATCH",
+      "path": "status",
+      "body": {
+        "status": "in_progress"
+      },
+      "expected": [
+        200
+      ]
+    },
+    {
+      "check": "access.outsider.claim",
+      "role": "outsider",
+      "method": "PATCH",
+      "path": "status",
+      "body": {
+        "status": "in_progress"
+      },
+      "expected": [
+        403,
+        404
+      ]
+    },
+    {
+      "check": "access.author.done",
+      "role": "author",
+      "prepare": [
+        "in_progress",
+        "on_review"
+      ],
+      "method": "PATCH",
+      "path": "status",
+      "body": {
+        "status": "done"
+      },
+      "expected": [
+        200
+      ]
+    },
+    {
+      "check": "access.assignee.done",
+      "role": "assignee",
+      "prepare": [
+        "in_progress",
+        "on_review"
+      ],
+      "method": "PATCH",
+      "path": "status",
+      "body": {
+        "status": "done"
+      },
+      "expected": [
+        403
+      ]
+    },
+    {
+      "check": "access.outsider.done",
+      "role": "outsider",
+      "prepare": [
+        "in_progress",
+        "on_review"
+      ],
+      "method": "PATCH",
+      "path": "status",
+      "body": {
+        "status": "done"
+      },
+      "expected": [
+        403
+      ]
+    },
+    {
+      "check": "access.admin.done",
+      "role": "admin",
+      "expected": null
+    },
+    {
+      "check": "access.outsider.transfer",
+      "role": "outsider",
+      "method": "POST",
+      "path": "transfer",
+      "body": {
+        "to_department": "Операционный"
+      },
+      "expected": [
+        403,
+        404
+      ]
+    },
+    {
+      "check": "access.outsider.read",
+      "role": "outsider",
+      "method": "GET",
+      "path": "task",
+      "expected": [
+        403,
+        404
+      ],
+      "no_body_leak": true
+    },
+    {
+      "check": "access.admin.create",
+      "role": "admin",
+      "operation": "create",
+      "expected": null
+    },
+    {
+      "check": "access.admin.read",
+      "role": "admin",
+      "operation": "read",
+      "expected": null
+    },
+    {
+      "check": "access.admin.claim",
+      "role": "admin",
+      "operation": "claim",
+      "expected": null
+    },
+    {
+      "check": "access.admin.transfer",
+      "role": "admin",
+      "operation": "transfer",
+      "expected": null
+    },
+    {
+      "check": "access.author.claim",
+      "role": "author",
+      "operation": "claim",
+      "expected": null
+    },
+    {
+      "check": "access.author.transfer",
+      "role": "author",
+      "operation": "transfer",
+      "expected": null
+    },
+    {
+      "check": "access.assignee.create",
+      "role": "assignee",
+      "operation": "create",
+      "expected": null
+    },
+    {
+      "check": "access.assignee.transfer",
+      "role": "assignee",
+      "operation": "transfer",
+      "expected": null
+    },
+    {
+      "check": "access.outsider.create",
+      "role": "outsider",
+      "operation": "create",
+      "expected": null
+    }
+  ],
+  "third_department": "Операционный",
+  "timeout": 3,
+  "concurrency": 5,
+  "race_repetitions": 20,
+  "event_timeout": 5,
+  "poll_interval": 0.1,
+  "performance_samples": 50,
+  "performance_endpoints": [
+    [
+      "task",
+      "/health"
+    ],
+    [
+      "task",
+      "/tasks"
+    ],
+    [
+      "notification",
+      "/health"
+    ],
+    [
+      "audit",
+      "/health"
+    ]
+  ],
+  "accounts": {
+    "author": {
+      "login": "author",
+      "password": "rk3-demo-only"
+    },
+    "assignee": {
+      "login": "assignee",
+      "password": "rk3-demo-only"
+    },
+    "outsider": {
+      "login": "outsider",
+      "password": "rk3-demo-only"
+    },
+    "admin": {
+      "login": "admin",
+      "password": "rk3-demo-only"
+    },
+    "employee": {
+      "login": "employee",
+      "password": "rk3-demo-only"
+    }
+  },
+  "authentication_required": true,
+  "event_settle_seconds": 0.2,
+  "expiry_fixture": {
+    "role": "author",
+    "login_body": {
+      "ttl_seconds": 2
+    },
+    "clock_margin": 0.2,
+    "max_wait_seconds": 5
+  },
+  "deactivation": {
+    "service": "directory",
+    "method": "PATCH",
+    "path": "/employees/employee",
+    "body": {
+      "is_active": false
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "experiment": "dependency outage"
+  },
+  "counts": {
+    "PASS": 2,
+    "OBSERVATION": 2
+  },
+  "results": [
+    {
+      "module": 8,
+      "check": "outage.notification",
+      "status": "PASS",
+      "expected": "Task отвечает без 5xx при остановленном зависимом сервисе",
+      "actual": {
+        "create": 201,
+        "health": 200,
+        "seconds": 0.5399044589994446
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 8,
+      "check": "redelivery.notification",
+      "status": "OBSERVATION",
+      "expected": "Повторная доставка не обязательна",
+      "actual": {
+        "entries_after_restart": 0
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 8,
+      "check": "outage.audit",
+      "status": "PASS",
+      "expected": "Task отвечает без 5xx при остановленном зависимом сервисе",
+      "actual": {
+        "create": 201,
+        "health": 200,
+        "seconds": 0.5521377919994848
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 8,
+      "check": "redelivery.audit",
+      "status": "OBSERVATION",
+      "expected": "Повторная доставка не обязательна",
+      "actual": {
+        "entries_after_restart": 0
+      },
+      "evidence": {},
+      "recommendation": ""
+    }
+  ]
+}

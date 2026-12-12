@@ -1,0 +1,1155 @@
+{
+  "metadata": {
+    "started_at": "2026-12-12T10:56:59.926784+00:00",
+    "completed_at": "2026-12-12T10:57:00.266533+00:00",
+    "profile": "read-only",
+    "http_requests": 209,
+    "services": {
+      "task": "http://127.0.0.1:18101",
+      "notification": "http://127.0.0.1:18102",
+      "audit": "http://127.0.0.1:18103"
+    },
+    "config_sha256": "bbebb887683c058634156aa34d01889423cc27e4e514078b33331640242e2d11",
+    "expired_token_note": "Искусственный exp=1 не изолирует срок JWT. Реальная проверка использует expiry_fixture или предоставленный подписанный expired_token."
+  },
+  "counts": {
+    "FAIL": 4,
+    "PASS": 11,
+    "SKIP": 100
+  },
+  "results": [
+    {
+      "module": 1,
+      "check": "contract.directory",
+      "status": "FAIL",
+      "expected": "Directory с входом JWT, отделами и сотрудниками",
+      "actual": "Сервис отсутствует в фактическом составе стенда",
+      "evidence": {},
+      "recommendation": "Согласовать состав стенда с ДЗ №6 и подключить Directory."
+    },
+    {
+      "module": 1,
+      "check": "health.task",
+      "status": "PASS",
+      "expected": "200, JSON status=ok",
+      "actual": {
+        "status": 200,
+        "elapsed_ms": 7.2602079999342095
+      },
+      "evidence": {
+        "status": {
+          "status": "ok"
+        }
+      },
+      "recommendation": "Проверить запуск сервиса и маршрут health."
+    },
+    {
+      "module": 1,
+      "check": "openapi.task",
+      "status": "PASS",
+      "expected": "Обязательные маршруты присутствуют",
+      "actual": {
+        "missing": []
+      },
+      "evidence": {
+        "routes": {
+          "/health": [
+            "get"
+          ],
+          "/tasks": [
+            "get",
+            "post"
+          ],
+          "/tasks/{task_id}": [
+            "get",
+            "patch"
+          ],
+          "/tasks/{task_id}/status": [
+            "patch"
+          ],
+          "/tasks/{task_id}/transfer": [
+            "post"
+          ],
+          "/tasks/{task_id}/comments": [
+            "get",
+            "post"
+          ]
+        }
+      },
+      "recommendation": ""
+    },
+    {
+      "module": 1,
+      "check": "health.notification",
+      "status": "PASS",
+      "expected": "200, JSON status=ok",
+      "actual": {
+        "status": 200,
+        "elapsed_ms": 2.627292000397574
+      },
+      "evidence": {
+        "status": {
+          "status": "ok"
+        }
+      },
+      "recommendation": "Проверить запуск сервиса и маршрут health."
+    },
+    {
+      "module": 1,
+      "check": "openapi.notification",
+      "status": "PASS",
+      "expected": "Обязательные маршруты присутствуют",
+      "actual": {
+        "missing": []
+      },
+      "evidence": {
+        "routes": {
+          "/health": [
+            "get"
+          ],
+          "/events": [
+            "post"
+          ],
+          "/notifications": [
+            "get"
+          ],
+          "/notifications/{notification_id}/read": [
+            "post"
+          ]
+        }
+      },
+      "recommendation": ""
+    },
+    {
+      "module": 1,
+      "check": "health.audit",
+      "status": "PASS",
+      "expected": "200, JSON status=ok",
+      "actual": {
+        "status": 200,
+        "elapsed_ms": 2.4167080000552232
+      },
+      "evidence": {
+        "status": {
+          "status": "ok"
+        }
+      },
+      "recommendation": "Проверить запуск сервиса и маршрут health."
+    },
+    {
+      "module": 1,
+      "check": "openapi.audit",
+      "status": "PASS",
+      "expected": "Обязательные маршруты присутствуют",
+      "actual": {
+        "missing": []
+      },
+      "evidence": {
+        "routes": {
+          "/health": [
+            "get"
+          ],
+          "/events": [
+            "post"
+          ],
+          "/audit": [
+            "get"
+          ]
+        }
+      },
+      "recommendation": ""
+    },
+    {
+      "module": 8,
+      "check": "audit.append_only",
+      "status": "PASS",
+      "expected": "У журнала нет PUT/PATCH/DELETE",
+      "actual": [],
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 2,
+      "check": "auth.missing",
+      "status": "FAIL",
+      "expected": "401 без действительного JWT",
+      "actual": 200,
+      "evidence": {},
+      "recommendation": "Проверять подпись и срок JWT до чтения задач."
+    },
+    {
+      "module": 2,
+      "check": "auth.corrupt",
+      "status": "FAIL",
+      "expected": "401 без действительного JWT",
+      "actual": 200,
+      "evidence": {},
+      "recommendation": "Проверять подпись и срок JWT до чтения задач."
+    },
+    {
+      "module": 2,
+      "check": "auth.expired_claim_untrusted",
+      "status": "FAIL",
+      "expected": "401 без действительного JWT",
+      "actual": 200,
+      "evidence": {},
+      "recommendation": "Проверять подпись и срок JWT до чтения задач."
+    },
+    {
+      "module": 2,
+      "check": "auth.expired_signed",
+      "status": "SKIP",
+      "expected": "Подписанный истёкший JWT",
+      "actual": "Токен с корректной подписью и истёкшим exp не предоставлен",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 2,
+      "check": "auth.login",
+      "status": "SKIP",
+      "expected": "Вход с верным и неверным паролем",
+      "actual": "Directory отсутствует в конфигурации фактического стенда",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.author.create",
+      "status": "SKIP",
+      "expected": "[200, 201]",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.author.read",
+      "status": "SKIP",
+      "expected": "[200]",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.assignee.read",
+      "status": "SKIP",
+      "expected": "[200]",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.assignee.claim",
+      "status": "SKIP",
+      "expected": "[200]",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.outsider.claim",
+      "status": "SKIP",
+      "expected": "[403, 404]",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.author.done",
+      "status": "SKIP",
+      "expected": "[200]",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.assignee.done",
+      "status": "SKIP",
+      "expected": "[403]",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.outsider.done",
+      "status": "SKIP",
+      "expected": "[403]",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.admin.done",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.outsider.transfer",
+      "status": "SKIP",
+      "expected": "[403, 404]",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.outsider.read",
+      "status": "SKIP",
+      "expected": "[403, 404]",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.admin.create",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.admin.read",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.admin.claim",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.admin.transfer",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.author.claim",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.author.transfer",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.assignee.create",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.assignee.transfer",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.outsider.create",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.idor",
+      "status": "SKIP",
+      "expected": "Чужой отдел не читает задачу",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.valid",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.0",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.1",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.2",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.3",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.0",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.1",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.2",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.deadline.0",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.deadline.1",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.to_department.0",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.to_department.1",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.to_department.2",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.to_department.3",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.to_department.4",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.valid.low",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.valid.high",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.valid.critical",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.very_long",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.department.same",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.optional.absent",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.deadline.past",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.deadline.leap",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.deadline.now",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.boundary.'HIGH'",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.boundary.' high '",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.boundary.1",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.boundary.200",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.missing.title",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.extra",
+      "status": "SKIP",
+      "expected": "Ввод не вызывает 5xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.invalid_json",
+      "status": "SKIP",
+      "expected": "4xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.empty_body",
+      "status": "SKIP",
+      "expected": "4xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.wrong_content_type",
+      "status": "SKIP",
+      "expected": "4xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.nested",
+      "status": "SKIP",
+      "expected": "4xx",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.new.new",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.new.in_progress",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.new.on_review",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.new.done",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.new.rejected",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.in_progress.new",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.in_progress.in_progress",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.in_progress.on_review",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.in_progress.done",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.in_progress.rejected",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.on_review.new",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.on_review.in_progress",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.on_review.on_review",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.on_review.done",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.on_review.rejected",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.done.new",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.done.in_progress",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.done.on_review",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.done.done",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.done.rejected",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.rejected.new",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.rejected.in_progress",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.rejected.on_review",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.rejected.done",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.rejected.rejected",
+      "status": "SKIP",
+      "expected": "Граф переходов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "reject.comment.in_progress",
+      "status": "SKIP",
+      "expected": "4xx и неизменность",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "reject.comment.on_review",
+      "status": "SKIP",
+      "expected": "4xx и неизменность",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "transfer.new",
+      "status": "SKIP",
+      "expected": "Правила передачи",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "transfer.in_progress",
+      "status": "SKIP",
+      "expected": "Правила передачи",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "transfer.on_review",
+      "status": "SKIP",
+      "expected": "Правила передачи",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "transfer.done",
+      "status": "SKIP",
+      "expected": "Правила передачи",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "transfer.rejected",
+      "status": "SKIP",
+      "expected": "Правила передачи",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "filters.department",
+      "status": "SKIP",
+      "expected": "Фильтрация задач",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "filters.status",
+      "status": "SKIP",
+      "expected": "Фильтрация задач",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "filters.priority",
+      "status": "SKIP",
+      "expected": "Фильтрация задач",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "filters.assignee",
+      "status": "SKIP",
+      "expected": "Фильтрация задач",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 7,
+      "check": "concurrency.claim",
+      "status": "SKIP",
+      "expected": "Не менее 20 гонок по 5–10 запросов",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 8,
+      "check": "events.task_created",
+      "status": "SKIP",
+      "expected": "События доставлены в срок",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 8,
+      "check": "events.status_changed",
+      "status": "SKIP",
+      "expected": "События доставлены в срок",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 8,
+      "check": "events.deadline_near",
+      "status": "SKIP",
+      "expected": "События доставлены в срок",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 8,
+      "check": "notifications.read",
+      "status": "SKIP",
+      "expected": "Прочитанность сохраняется",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 8,
+      "check": "audit.filter_actor",
+      "status": "SKIP",
+      "expected": "Фильтрация журнала по actor",
+      "actual": "Нет --confirm-disposable-db",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 9,
+      "check": "performance.task./health",
+      "status": "PASS",
+      "expected": "Не менее 50 ответов 200; медиана и P95",
+      "actual": {
+        "samples": 50,
+        "median_ms": 1.316,
+        "p95_ms": 1.693,
+        "non_200": 0
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 9,
+      "check": "performance.task./tasks",
+      "status": "PASS",
+      "expected": "Не менее 50 ответов 200; медиана и P95",
+      "actual": {
+        "samples": 50,
+        "median_ms": 1.725,
+        "p95_ms": 2.038,
+        "non_200": 0
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 9,
+      "check": "performance.notification./health",
+      "status": "PASS",
+      "expected": "Не менее 50 ответов 200; медиана и P95",
+      "actual": {
+        "samples": 50,
+        "median_ms": 1.293,
+        "p95_ms": 1.697,
+        "non_200": 0
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 9,
+      "check": "performance.audit./health",
+      "status": "PASS",
+      "expected": "Не менее 50 ответов 200; медиана и P95",
+      "actual": {
+        "samples": 50,
+        "median_ms": 1.299,
+        "p95_ms": 1.692,
+        "non_200": 0
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 10,
+      "check": "policy.revocation",
+      "status": "SKIP",
+      "expected": "Отзыв ранее выданного токена",
+      "actual": "Нет Directory, учётной записи или маршрута деактивации",
+      "evidence": {},
+      "recommendation": ""
+    }
+  ]
+}

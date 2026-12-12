@@ -1,0 +1,3616 @@
+{
+  "metadata": {
+    "started_at": "2026-12-12T11:18:08.125751+00:00",
+    "completed_at": "2026-12-12T11:18:26.904119+00:00",
+    "profile": "full",
+    "http_requests": 795,
+    "services": {
+      "task": "http://127.0.0.1:18101",
+      "notification": "http://127.0.0.1:18102",
+      "audit": "http://127.0.0.1:18103",
+      "directory": "http://127.0.0.1:18104"
+    },
+    "config_sha256": "9462ef6db5f65f92ccc1c30faea56962f7fb6a79cd885dcaf3b9cdac9dc26767",
+    "expired_token_note": "Искусственный exp=1 не изолирует срок JWT. Реальная проверка использует expiry_fixture или предоставленный подписанный expired_token."
+  },
+  "counts": {
+    "PASS": 129,
+    "FAIL": 2,
+    "SKIP": 10,
+    "POLICY_FAIL": 1
+  },
+  "results": [
+    {
+      "module": 1,
+      "check": "health.task",
+      "status": "PASS",
+      "expected": "200, JSON status=ok",
+      "actual": {
+        "status": 200,
+        "elapsed_ms": 7.187541999883251
+      },
+      "evidence": {
+        "status": {
+          "status": "ok"
+        }
+      },
+      "recommendation": "Проверить запуск сервиса и маршрут health."
+    },
+    {
+      "module": 1,
+      "check": "openapi.task",
+      "status": "PASS",
+      "expected": "Обязательные маршруты присутствуют",
+      "actual": {
+        "missing": []
+      },
+      "evidence": {
+        "routes": {
+          "/health": [
+            "get"
+          ],
+          "/tasks": [
+            "get",
+            "post"
+          ],
+          "/tasks/{task_id}": [
+            "get",
+            "patch"
+          ],
+          "/tasks/{task_id}/status": [
+            "patch"
+          ],
+          "/tasks/{task_id}/transfer": [
+            "post"
+          ],
+          "/tasks/{task_id}/comments": [
+            "get",
+            "post"
+          ]
+        }
+      },
+      "recommendation": ""
+    },
+    {
+      "module": 1,
+      "check": "health.notification",
+      "status": "PASS",
+      "expected": "200, JSON status=ok",
+      "actual": {
+        "status": 200,
+        "elapsed_ms": 2.763415999652352
+      },
+      "evidence": {
+        "status": {
+          "status": "ok"
+        }
+      },
+      "recommendation": "Проверить запуск сервиса и маршрут health."
+    },
+    {
+      "module": 1,
+      "check": "openapi.notification",
+      "status": "PASS",
+      "expected": "Обязательные маршруты присутствуют",
+      "actual": {
+        "missing": []
+      },
+      "evidence": {
+        "routes": {
+          "/health": [
+            "get"
+          ],
+          "/events": [
+            "post"
+          ],
+          "/notifications": [
+            "get"
+          ],
+          "/notifications/{notification_id}/read": [
+            "post"
+          ]
+        }
+      },
+      "recommendation": ""
+    },
+    {
+      "module": 1,
+      "check": "health.audit",
+      "status": "PASS",
+      "expected": "200, JSON status=ok",
+      "actual": {
+        "status": 200,
+        "elapsed_ms": 2.773665999484365
+      },
+      "evidence": {
+        "status": {
+          "status": "ok"
+        }
+      },
+      "recommendation": "Проверить запуск сервиса и маршрут health."
+    },
+    {
+      "module": 1,
+      "check": "openapi.audit",
+      "status": "PASS",
+      "expected": "Обязательные маршруты присутствуют",
+      "actual": {
+        "missing": []
+      },
+      "evidence": {
+        "routes": {
+          "/health": [
+            "get"
+          ],
+          "/events": [
+            "post"
+          ],
+          "/audit": [
+            "get"
+          ]
+        }
+      },
+      "recommendation": ""
+    },
+    {
+      "module": 1,
+      "check": "health.directory",
+      "status": "PASS",
+      "expected": "200, JSON status=ok",
+      "actual": {
+        "status": 200,
+        "elapsed_ms": 4.997374999220483
+      },
+      "evidence": {
+        "status": {
+          "status": "ok"
+        }
+      },
+      "recommendation": "Проверить запуск сервиса и маршрут health."
+    },
+    {
+      "module": 1,
+      "check": "openapi.directory",
+      "status": "PASS",
+      "expected": "Обязательные маршруты присутствуют",
+      "actual": {
+        "missing": []
+      },
+      "evidence": {
+        "routes": {
+          "/health": [
+            "get"
+          ],
+          "/auth/login": [
+            "post"
+          ],
+          "/auth/verify": [
+            "get"
+          ],
+          "/departments": [
+            "get"
+          ],
+          "/employees": [
+            "get"
+          ],
+          "/employees/{login}": [
+            "patch"
+          ]
+        }
+      },
+      "recommendation": ""
+    },
+    {
+      "module": 8,
+      "check": "audit.append_only",
+      "status": "PASS",
+      "expected": "У журнала нет PUT/PATCH/DELETE",
+      "actual": [],
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 2,
+      "check": "auth.missing",
+      "status": "PASS",
+      "expected": "401 без действительного JWT",
+      "actual": 401,
+      "evidence": {},
+      "recommendation": "Проверять подпись и срок JWT до чтения задач."
+    },
+    {
+      "module": 2,
+      "check": "auth.corrupt",
+      "status": "PASS",
+      "expected": "401 без действительного JWT",
+      "actual": 401,
+      "evidence": {},
+      "recommendation": "Проверять подпись и срок JWT до чтения задач."
+    },
+    {
+      "module": 2,
+      "check": "auth.expired_claim_untrusted",
+      "status": "PASS",
+      "expected": "401 без действительного JWT",
+      "actual": 401,
+      "evidence": {},
+      "recommendation": "Проверять подпись и срок JWT до чтения задач."
+    },
+    {
+      "module": 2,
+      "check": "login.author",
+      "status": "PASS",
+      "expected": "JWT при верных данных",
+      "actual": 200,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 2,
+      "check": "login.assignee",
+      "status": "PASS",
+      "expected": "JWT при верных данных",
+      "actual": 200,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 2,
+      "check": "login.outsider",
+      "status": "PASS",
+      "expected": "JWT при верных данных",
+      "actual": 200,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 2,
+      "check": "login.admin",
+      "status": "PASS",
+      "expected": "JWT при верных данных",
+      "actual": 200,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 2,
+      "check": "login.employee",
+      "status": "PASS",
+      "expected": "JWT при верных данных",
+      "actual": 200,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 2,
+      "check": "login.wrong",
+      "status": "PASS",
+      "expected": "Отказ входа",
+      "actual": 401,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 2,
+      "check": "auth.expiry_lifecycle",
+      "status": "PASS",
+      "expected": "Выданный сервером JWT: 200 до exp, 401 после exp",
+      "actual": {
+        "before": 200,
+        "after": 401,
+        "wait_seconds": 1.896
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 2,
+      "check": "auth.signature",
+      "status": "PASS",
+      "expected": "401 после изменения подписи действующего JWT",
+      "actual": 401,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.author.create",
+      "status": "PASS",
+      "expected": "Автор может создать задачу",
+      "actual": {
+        "task_id": 1
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.author.read",
+      "status": "PASS",
+      "expected": "[200]",
+      "actual": 200,
+      "evidence": {
+        "before": {
+          "title": "rk3-b2413d6b0a2a",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.287757Z",
+          "author": "Автор РК3",
+          "id": 2,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:10.298192Z",
+          "updated_at": "2026-12-12T11:18:10.298192Z"
+        },
+        "after": {
+          "title": "rk3-b2413d6b0a2a",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.287757Z",
+          "author": "Автор РК3",
+          "id": 2,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:10.298192Z",
+          "updated_at": "2026-12-12T11:18:10.298192Z"
+        },
+        "body": "{\"title\":\"rk3-b2413d6b0a2a\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:10.287757Z\",\"author\":\"Автор РК3\",\"id\":2,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:10.298192Z\",\"updated_at\":\"2026-12-12T11:18:10.298192Z\"}"
+      },
+      "recommendation": "Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса."
+    },
+    {
+      "module": 3,
+      "check": "access.assignee.read",
+      "status": "PASS",
+      "expected": "[200]",
+      "actual": 200,
+      "evidence": {
+        "before": {
+          "title": "rk3-ee210d00cfee",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.342004Z",
+          "author": "Автор РК3",
+          "id": 3,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:10.352068Z",
+          "updated_at": "2026-12-12T11:18:10.352068Z"
+        },
+        "after": {
+          "title": "rk3-ee210d00cfee",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.342004Z",
+          "author": "Автор РК3",
+          "id": 3,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:10.352068Z",
+          "updated_at": "2026-12-12T11:18:10.352068Z"
+        },
+        "body": "{\"title\":\"rk3-ee210d00cfee\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:10.342004Z\",\"author\":\"Автор РК3\",\"id\":3,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:10.352068Z\",\"updated_at\":\"2026-12-12T11:18:10.352068Z\"}"
+      },
+      "recommendation": "Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса."
+    },
+    {
+      "module": 3,
+      "check": "access.assignee.claim",
+      "status": "PASS",
+      "expected": "[200]",
+      "actual": 200,
+      "evidence": {
+        "before": {
+          "title": "rk3-34107768059e",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.396412Z",
+          "author": "Автор РК3",
+          "id": 4,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:10.405510Z",
+          "updated_at": "2026-12-12T11:18:10.405510Z"
+        },
+        "after": {
+          "title": "rk3-34107768059e",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.396412Z",
+          "author": "Автор РК3",
+          "id": 4,
+          "status": "in_progress",
+          "created_at": "2026-12-12T11:18:10.405510Z",
+          "updated_at": "2026-12-12T11:18:10.438570Z"
+        },
+        "body": "{\"title\":\"rk3-34107768059e\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:10.396412Z\",\"author\":\"Автор РК3\",\"id\":4,\"status\":\"in_progress\",\"created_at\":\"2026-12-12T11:18:10.405510Z\",\"updated_at\":\"2026-12-12T11:18:10.438570Z\"}"
+      },
+      "recommendation": "Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса."
+    },
+    {
+      "module": 3,
+      "check": "access.outsider.claim",
+      "status": "PASS",
+      "expected": "[403, 404]",
+      "actual": 403,
+      "evidence": {
+        "before": {
+          "title": "rk3-0e68c9d68e16",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.459779Z",
+          "author": "Автор РК3",
+          "id": 5,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:10.469243Z",
+          "updated_at": "2026-12-12T11:18:10.469243Z"
+        },
+        "after": {
+          "title": "rk3-0e68c9d68e16",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.459779Z",
+          "author": "Автор РК3",
+          "id": 5,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:10.469243Z",
+          "updated_at": "2026-12-12T11:18:10.469243Z"
+        },
+        "body": "{\"detail\":\"Different department\"}"
+      },
+      "recommendation": "Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса."
+    },
+    {
+      "module": 3,
+      "check": "access.author.done",
+      "status": "PASS",
+      "expected": "[200]",
+      "actual": 200,
+      "evidence": {
+        "before": {
+          "title": "rk3-f18c0409e267",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.513072Z",
+          "author": "Автор РК3",
+          "id": 6,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:10.522803Z",
+          "updated_at": "2026-12-12T11:18:10.563933Z"
+        },
+        "after": {
+          "title": "rk3-f18c0409e267",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.513072Z",
+          "author": "Автор РК3",
+          "id": 6,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:10.522803Z",
+          "updated_at": "2026-12-12T11:18:10.594745Z"
+        },
+        "body": "{\"title\":\"rk3-f18c0409e267\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:10.513072Z\",\"author\":\"Автор РК3\",\"id\":6,\"status\":\"done\",\"created_at\":\"2026-12-12T11:18:10.522803Z\",\"updated_at\":\"2026-12-12T11:18:10.594745Z\"}"
+      },
+      "recommendation": "Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса."
+    },
+    {
+      "module": 3,
+      "check": "access.assignee.done",
+      "status": "FAIL",
+      "expected": "[403]",
+      "actual": 200,
+      "evidence": {
+        "before": {
+          "title": "rk3-2411fe2588ce",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.614272Z",
+          "author": "Автор РК3",
+          "id": 7,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:10.623509Z",
+          "updated_at": "2026-12-12T11:18:10.703209Z"
+        },
+        "after": {
+          "title": "rk3-2411fe2588ce",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.614272Z",
+          "author": "Автор РК3",
+          "id": 7,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:10.623509Z",
+          "updated_at": "2026-12-12T11:18:10.835747Z"
+        },
+        "body": "{\"title\":\"rk3-2411fe2588ce\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:10.614272Z\",\"author\":\"Автор РК3\",\"id\":7,\"status\":\"done\",\"created_at\":\"2026-12-12T11:18:10.623509Z\",\"updated_at\":\"2026-12-12T11:18:10.835747Z\"}"
+      },
+      "recommendation": "Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса."
+    },
+    {
+      "module": 3,
+      "check": "access.outsider.done",
+      "status": "PASS",
+      "expected": "[403]",
+      "actual": 403,
+      "evidence": {
+        "before": {
+          "title": "rk3-a0c41656fadb",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.907224Z",
+          "author": "Автор РК3",
+          "id": 8,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:10.919469Z",
+          "updated_at": "2026-12-12T11:18:10.973054Z"
+        },
+        "after": {
+          "title": "rk3-a0c41656fadb",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:10.907224Z",
+          "author": "Автор РК3",
+          "id": 8,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:10.919469Z",
+          "updated_at": "2026-12-12T11:18:10.973054Z"
+        },
+        "body": "{\"detail\":\"Different department\"}"
+      },
+      "recommendation": "Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса."
+    },
+    {
+      "module": 3,
+      "check": "access.admin.done",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.outsider.transfer",
+      "status": "PASS",
+      "expected": "[403, 404]",
+      "actual": 403,
+      "evidence": {
+        "before": {
+          "title": "rk3-e77953a9e4cd",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:11.050206Z",
+          "author": "Автор РК3",
+          "id": 9,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:11.063428Z",
+          "updated_at": "2026-12-12T11:18:11.063428Z"
+        },
+        "after": {
+          "title": "rk3-e77953a9e4cd",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:11.050206Z",
+          "author": "Автор РК3",
+          "id": 9,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:11.063428Z",
+          "updated_at": "2026-12-12T11:18:11.063428Z"
+        },
+        "body": "{\"detail\":\"Different department\"}"
+      },
+      "recommendation": "Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса."
+    },
+    {
+      "module": 3,
+      "check": "access.outsider.read",
+      "status": "PASS",
+      "expected": "[403, 404]",
+      "actual": 403,
+      "evidence": {
+        "before": {
+          "title": "rk3-df5e76e45d80",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:11.113516Z",
+          "author": "Автор РК3",
+          "id": 10,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:11.123197Z",
+          "updated_at": "2026-12-12T11:18:11.123197Z"
+        },
+        "after": {
+          "title": "rk3-df5e76e45d80",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:11.113516Z",
+          "author": "Автор РК3",
+          "id": 10,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:11.123197Z",
+          "updated_at": "2026-12-12T11:18:11.123197Z"
+        },
+        "body": "{\"detail\":\"Different department\"}"
+      },
+      "recommendation": "Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса."
+    },
+    {
+      "module": 3,
+      "check": "access.admin.create",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.admin.read",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.admin.claim",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.admin.transfer",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.author.claim",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.author.transfer",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.assignee.create",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.assignee.transfer",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.outsider.create",
+      "status": "SKIP",
+      "expected": "Уточнить право роли",
+      "actual": "Оракул не задан",
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 3,
+      "check": "access.idor",
+      "status": "PASS",
+      "expected": "Чужой отдел получает 403/404 без утечки",
+      "actual": {
+        "status": 403,
+        "title_leaked": false
+      },
+      "evidence": {},
+      "recommendation": "Связывать текущего пользователя с отделом и объектом."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.valid",
+      "status": "PASS",
+      "expected": "2xx",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"title\":\"rk3-314c18ee3233\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:11.202089Z\",\"author\":\"Автор РК3\",\"id\":12,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:11.212110Z\",\"updated_at\":\"2026-12-12T11:18:11.212110Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.0",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"title\"],\"msg\":\"String should have at least 1 character\",\"input\":\"\",\"ctx\":{\"min_length\":1}}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.1",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": null,
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"title\"],\"msg\":\"Input should be a valid string\",\"input\":null}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.2",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": 17,
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"title\"],\"msg\":\"Input should be a valid string\",\"input\":17}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.3",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"title\"],\"msg\":\"String should have at most 200 characters\",\"input\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"ctx\":{\"max_length\":200}}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.0",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "urgent",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be 'low', 'medium', 'high' or 'critical'\",\"input\":\"urgent\",\"ctx\":{\"expected\":\"'low', 'medium', 'high' or 'critical'\"}}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.1",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be 'low', 'medium', 'high' or 'critical'\",\"input\":\"\",\"ctx\":{\"expected\":\"'low', 'medium', 'high' or 'critical'\"}}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.2",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": 4,
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be 'low', 'medium', 'high' or 'critical'\",\"input\":4,\"ctx\":{\"expected\":\"'low', 'medium', 'high' or 'critical'\"}}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.deadline.0",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-13-45"
+        },
+        "response": "{\"detail\":[{\"type\":\"datetime_from_date_parsing\",\"loc\":[\"body\",\"deadline\"],\"msg\":\"Input should be a valid datetime or date, month value is outside expected range of 1-12\",\"input\":\"2026-13-45\",\"ctx\":{\"error\":\"month value is outside expected range of 1-12\"}}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.deadline.1",
+      "status": "FAIL",
+      "expected": "4xx",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": 2
+        },
+        "response": "{\"title\":\"rk3-314c18ee3233\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"1970-01-01T00:00:02Z\",\"author\":\"Автор РК3\",\"id\":13,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:11.545070Z\",\"updated_at\":\"2026-12-12T11:18:11.545070Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.to_department.0",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"to_department\"],\"msg\":\"String should have at least 1 character\",\"input\":\"\",\"ctx\":{\"min_length\":1}}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.to_department.1",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": null,
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"to_department\"],\"msg\":\"Input should be a valid string\",\"input\":null}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.to_department.2",
+      "status": "PASS",
+      "expected": "Без 5xx, правило требует уточнения",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "\u0000",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"title\":\"rk3-314c18ee3233\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"\\u0000\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:11.202089Z\",\"author\":\"Автор РК3\",\"id\":14,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:11.616519Z\",\"updated_at\":\"2026-12-12T11:18:11.616519Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.to_department.3",
+      "status": "PASS",
+      "expected": "Без 5xx, правило требует уточнения",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "' OR 1=1 --",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"title\":\"rk3-314c18ee3233\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"' OR 1=1 --\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:11.202089Z\",\"author\":\"Автор РК3\",\"id\":15,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:11.642588Z\",\"updated_at\":\"2026-12-12T11:18:11.642588Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.to_department.4",
+      "status": "PASS",
+      "expected": "Без 5xx, правило требует уточнения",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "不存在",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"title\":\"rk3-314c18ee3233\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"不存在\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:11.202089Z\",\"author\":\"Автор РК3\",\"id\":16,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:11.675700Z\",\"updated_at\":\"2026-12-12T11:18:11.675700Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.valid.low",
+      "status": "PASS",
+      "expected": "2xx",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "low",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"title\":\"rk3-314c18ee3233\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"low\",\"deadline\":\"2026-12-14T11:18:11.202089Z\",\"author\":\"Автор РК3\",\"id\":17,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:11.710895Z\",\"updated_at\":\"2026-12-12T11:18:11.710895Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.valid.high",
+      "status": "PASS",
+      "expected": "2xx",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "high",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"title\":\"rk3-314c18ee3233\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"high\",\"deadline\":\"2026-12-14T11:18:11.202089Z\",\"author\":\"Автор РК3\",\"id\":18,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:11.751514Z\",\"updated_at\":\"2026-12-12T11:18:11.751514Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.valid.critical",
+      "status": "PASS",
+      "expected": "2xx",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "critical",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"title\":\"rk3-314c18ee3233\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"critical\",\"deadline\":\"2026-12-14T11:18:11.202089Z\",\"author\":\"Автор РК3\",\"id\":19,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:11.806324Z\",\"updated_at\":\"2026-12-12T11:18:11.806324Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.very_long",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"title\"],\"msg\":\"String should have at most 200 characters\",\"input\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.department.same",
+      "status": "PASS",
+      "expected": "Без 5xx, правило требует уточнения",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Кредитный",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"title\":\"rk3-314c18ee3233\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Кредитный\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:11.202089Z\",\"author\":\"Автор РК3\",\"id\":20,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:11.875616Z\",\"updated_at\":\"2026-12-12T11:18:11.875616Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.optional.absent",
+      "status": "PASS",
+      "expected": "2xx",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"title\":\"rk3-314c18ee3233\",\"description\":\"\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":null,\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:11.202089Z\",\"author\":\"Автор РК3\",\"id\":21,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:11.909547Z\",\"updated_at\":\"2026-12-12T11:18:11.909547Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.deadline.past",
+      "status": "PASS",
+      "expected": "Без 5xx, правило требует уточнения",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2020-01-01T00:00:00Z"
+        },
+        "response": "{\"title\":\"rk3-314c18ee3233\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2020-01-01T00:00:00Z\",\"author\":\"Автор РК3\",\"id\":22,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:11.936350Z\",\"updated_at\":\"2026-12-12T11:18:11.936350Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.deadline.leap",
+      "status": "PASS",
+      "expected": "Без 5xx, правило требует уточнения",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2028-02-29T12:00:00Z"
+        },
+        "response": "{\"title\":\"rk3-314c18ee3233\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2028-02-29T12:00:00Z\",\"author\":\"Автор РК3\",\"id\":23,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:11.960011Z\",\"updated_at\":\"2026-12-12T11:18:11.960011Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.deadline.now",
+      "status": "PASS",
+      "expected": "Без 5xx, правило требует уточнения",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-12T11:18:11.922610+00:00"
+        },
+        "response": "{\"title\":\"rk3-314c18ee3233\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-12T11:18:11.922610Z\",\"author\":\"Автор РК3\",\"id\":24,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:11.982286Z\",\"updated_at\":\"2026-12-12T11:18:11.982286Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.boundary.'HIGH'",
+      "status": "PASS",
+      "expected": "Без 5xx, правило требует уточнения",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "HIGH",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be 'low', 'medium', 'high' or 'critical'\",\"input\":\"HIGH\",\"ctx\":{\"expected\":\"'low', 'medium', 'high' or 'critical'\"}}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.priority.boundary.' high '",
+      "status": "PASS",
+      "expected": "Без 5xx, правило требует уточнения",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": " high ",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be 'low', 'medium', 'high' or 'critical'\",\"input\":\" high \",\"ctx\":{\"expected\":\"'low', 'medium', 'high' or 'critical'\"}}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.boundary.1",
+      "status": "PASS",
+      "expected": "2xx",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "x",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"title\":\"x\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:11.202089Z\",\"author\":\"Автор РК3\",\"id\":25,\"status\":\"new\",\"created_at\":\"2026-12-12T11:18:12.030670Z\",\"updated_at\":\"2026-12-12T11:18:12.030670Z\"}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.title.boundary.200",
+      "status": "PASS",
+      "expected": "2xx",
+      "actual": 201,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"title\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:11.202089Z\",\"author"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.missing.title",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:11.202089+00:00"
+        },
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"title\"],\"msg\":\"Field required\",\"input\":{\"description\":\"HTTP-аудит РК3\",\"from_department\":\"Кредитный\",\"to_department\":\"Юридический\",\"assignee\":\"Исполнитель РК3\",\"author\":\"Автор РК3\",\"priority\":\"medium\",\"deadline\":\"2026-12-14T11:18:11.202089+00:00\"}}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.extra",
+      "status": "PASS",
+      "expected": "Без 5xx, правило требует уточнения",
+      "actual": 422,
+      "evidence": {
+        "request": {
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "author": "Автор РК3",
+          "priority": "medium",
+          "title": "rk3-314c18ee3233",
+          "deadline": "2026-12-14T11:18:11.202089+00:00",
+          "unknown": "value"
+        },
+        "response": "{\"detail\":[{\"type\":\"extra_forbidden\",\"loc\":[\"body\",\"unknown\"],\"msg\":\"Extra inputs are not permitted\",\"input\":\"value\"}]}"
+      },
+      "recommendation": "Валидировать тело запроса до изменения состояния."
+    },
+    {
+      "module": 4,
+      "check": "fuzz.invalid_json",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.empty_body",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.wrong_content_type",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 4,
+      "check": "fuzz.nested",
+      "status": "PASS",
+      "expected": "4xx",
+      "actual": 422,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.new.new",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-f0259069f01c",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.142128Z",
+          "author": "Автор РК3",
+          "id": 27,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:12.152106Z",
+          "updated_at": "2026-12-12T11:18:12.152106Z"
+        },
+        "after": {
+          "title": "rk3-f0259069f01c",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.142128Z",
+          "author": "Автор РК3",
+          "id": 27,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:12.152106Z",
+          "updated_at": "2026-12-12T11:18:12.152106Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.new.new",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "new",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.152106Z"
+        },
+        "after": {
+          "status": "new",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.152106Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.new.in_progress",
+      "status": "PASS",
+      "expected": "2xx и новый статус",
+      "actual": 200,
+      "evidence": {
+        "before": {
+          "title": "rk3-7d89fb035533",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.203487Z",
+          "author": "Автор РК3",
+          "id": 28,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:12.214342Z",
+          "updated_at": "2026-12-12T11:18:12.214342Z"
+        },
+        "after": {
+          "title": "rk3-7d89fb035533",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.203487Z",
+          "author": "Автор РК3",
+          "id": 28,
+          "status": "in_progress",
+          "created_at": "2026-12-12T11:18:12.214342Z",
+          "updated_at": "2026-12-12T11:18:12.246535Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 5,
+      "check": "state.new.on_review",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-8e57c3ea1522",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.292458Z",
+          "author": "Автор РК3",
+          "id": 29,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:12.303093Z",
+          "updated_at": "2026-12-12T11:18:12.303093Z"
+        },
+        "after": {
+          "title": "rk3-8e57c3ea1522",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.292458Z",
+          "author": "Автор РК3",
+          "id": 29,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:12.303093Z",
+          "updated_at": "2026-12-12T11:18:12.303093Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.new.on_review",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "new",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.303093Z"
+        },
+        "after": {
+          "status": "new",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.303093Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.new.done",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-7415e3664309",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.352626Z",
+          "author": "Автор РК3",
+          "id": 30,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:12.362754Z",
+          "updated_at": "2026-12-12T11:18:12.362754Z"
+        },
+        "after": {
+          "title": "rk3-7415e3664309",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.352626Z",
+          "author": "Автор РК3",
+          "id": 30,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:12.362754Z",
+          "updated_at": "2026-12-12T11:18:12.362754Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.new.done",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "new",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.362754Z"
+        },
+        "after": {
+          "status": "new",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.362754Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.new.rejected",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-b5a9e23fbfdc",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.412196Z",
+          "author": "Автор РК3",
+          "id": 31,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:12.422452Z",
+          "updated_at": "2026-12-12T11:18:12.422452Z"
+        },
+        "after": {
+          "title": "rk3-b5a9e23fbfdc",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.412196Z",
+          "author": "Автор РК3",
+          "id": 31,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:12.422452Z",
+          "updated_at": "2026-12-12T11:18:12.422452Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.new.rejected",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "new",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.422452Z"
+        },
+        "after": {
+          "status": "new",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.422452Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.in_progress.new",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-217b9effccd2",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.472647Z",
+          "author": "Автор РК3",
+          "id": 32,
+          "status": "in_progress",
+          "created_at": "2026-12-12T11:18:12.483162Z",
+          "updated_at": "2026-12-12T11:18:12.504307Z"
+        },
+        "after": {
+          "title": "rk3-217b9effccd2",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.472647Z",
+          "author": "Автор РК3",
+          "id": 32,
+          "status": "in_progress",
+          "created_at": "2026-12-12T11:18:12.483162Z",
+          "updated_at": "2026-12-12T11:18:12.504307Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.in_progress.new",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "in_progress",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.504307Z"
+        },
+        "after": {
+          "status": "in_progress",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.504307Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.in_progress.in_progress",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-73b5d5397dc8",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.556951Z",
+          "author": "Автор РК3",
+          "id": 33,
+          "status": "in_progress",
+          "created_at": "2026-12-12T11:18:12.566484Z",
+          "updated_at": "2026-12-12T11:18:12.586570Z"
+        },
+        "after": {
+          "title": "rk3-73b5d5397dc8",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.556951Z",
+          "author": "Автор РК3",
+          "id": 33,
+          "status": "in_progress",
+          "created_at": "2026-12-12T11:18:12.566484Z",
+          "updated_at": "2026-12-12T11:18:12.586570Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.in_progress.in_progress",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "in_progress",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.586570Z"
+        },
+        "after": {
+          "status": "in_progress",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.586570Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.in_progress.on_review",
+      "status": "PASS",
+      "expected": "2xx и новый статус",
+      "actual": 200,
+      "evidence": {
+        "before": {
+          "title": "rk3-d4d3dc14b4e8",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.633220Z",
+          "author": "Автор РК3",
+          "id": 34,
+          "status": "in_progress",
+          "created_at": "2026-12-12T11:18:12.645879Z",
+          "updated_at": "2026-12-12T11:18:12.667903Z"
+        },
+        "after": {
+          "title": "rk3-d4d3dc14b4e8",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.633220Z",
+          "author": "Автор РК3",
+          "id": 34,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:12.645879Z",
+          "updated_at": "2026-12-12T11:18:12.699393Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 5,
+      "check": "state.in_progress.done",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-85efc9614df3",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.721285Z",
+          "author": "Автор РК3",
+          "id": 35,
+          "status": "in_progress",
+          "created_at": "2026-12-12T11:18:12.730957Z",
+          "updated_at": "2026-12-12T11:18:12.751073Z"
+        },
+        "after": {
+          "title": "rk3-85efc9614df3",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.721285Z",
+          "author": "Автор РК3",
+          "id": 35,
+          "status": "in_progress",
+          "created_at": "2026-12-12T11:18:12.730957Z",
+          "updated_at": "2026-12-12T11:18:12.751073Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.in_progress.done",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "in_progress",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.751073Z"
+        },
+        "after": {
+          "status": "in_progress",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.751073Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.in_progress.rejected",
+      "status": "PASS",
+      "expected": "2xx и новый статус",
+      "actual": 200,
+      "evidence": {
+        "before": {
+          "title": "rk3-a2c3f798fee7",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.797234Z",
+          "author": "Автор РК3",
+          "id": 36,
+          "status": "in_progress",
+          "created_at": "2026-12-12T11:18:12.806601Z",
+          "updated_at": "2026-12-12T11:18:12.828418Z"
+        },
+        "after": {
+          "title": "rk3-a2c3f798fee7",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.797234Z",
+          "author": "Автор РК3",
+          "id": 36,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:12.806601Z",
+          "updated_at": "2026-12-12T11:18:12.865666Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 5,
+      "check": "state.on_review.new",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-26726ed26cf2",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.889876Z",
+          "author": "Автор РК3",
+          "id": 37,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:12.899718Z",
+          "updated_at": "2026-12-12T11:18:12.945051Z"
+        },
+        "after": {
+          "title": "rk3-26726ed26cf2",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.889876Z",
+          "author": "Автор РК3",
+          "id": 37,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:12.899718Z",
+          "updated_at": "2026-12-12T11:18:12.945051Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.on_review.new",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "on_review",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.945051Z"
+        },
+        "after": {
+          "status": "on_review",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:12.945051Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.on_review.in_progress",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-1461fac7e2ef",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.996188Z",
+          "author": "Автор РК3",
+          "id": 38,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:13.006282Z",
+          "updated_at": "2026-12-12T11:18:13.049928Z"
+        },
+        "after": {
+          "title": "rk3-1461fac7e2ef",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:12.996188Z",
+          "author": "Автор РК3",
+          "id": 38,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:13.006282Z",
+          "updated_at": "2026-12-12T11:18:13.049928Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.on_review.in_progress",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "on_review",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:13.049928Z"
+        },
+        "after": {
+          "status": "on_review",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:13.049928Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.on_review.on_review",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-f349f2a17a34",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.102752Z",
+          "author": "Автор РК3",
+          "id": 39,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:13.116893Z",
+          "updated_at": "2026-12-12T11:18:13.164651Z"
+        },
+        "after": {
+          "title": "rk3-f349f2a17a34",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.102752Z",
+          "author": "Автор РК3",
+          "id": 39,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:13.116893Z",
+          "updated_at": "2026-12-12T11:18:13.164651Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.on_review.on_review",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "on_review",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:13.164651Z"
+        },
+        "after": {
+          "status": "on_review",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:13.164651Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.on_review.done",
+      "status": "PASS",
+      "expected": "2xx и новый статус",
+      "actual": 200,
+      "evidence": {
+        "before": {
+          "title": "rk3-6482c9ed290f",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.212902Z",
+          "author": "Автор РК3",
+          "id": 40,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:13.222744Z",
+          "updated_at": "2026-12-12T11:18:13.267333Z"
+        },
+        "after": {
+          "title": "rk3-6482c9ed290f",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.212902Z",
+          "author": "Автор РК3",
+          "id": 40,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:13.222744Z",
+          "updated_at": "2026-12-12T11:18:13.303680Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 5,
+      "check": "state.on_review.rejected",
+      "status": "PASS",
+      "expected": "2xx и новый статус",
+      "actual": 200,
+      "evidence": {
+        "before": {
+          "title": "rk3-e77b3036afc6",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.327319Z",
+          "author": "Автор РК3",
+          "id": 41,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:13.337302Z",
+          "updated_at": "2026-12-12T11:18:13.387119Z"
+        },
+        "after": {
+          "title": "rk3-e77b3036afc6",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.327319Z",
+          "author": "Автор РК3",
+          "id": 41,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:13.337302Z",
+          "updated_at": "2026-12-12T11:18:13.421396Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 5,
+      "check": "state.done.new",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-ca8d7496d31c",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.445816Z",
+          "author": "Автор РК3",
+          "id": 42,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:13.455575Z",
+          "updated_at": "2026-12-12T11:18:13.519154Z"
+        },
+        "after": {
+          "title": "rk3-ca8d7496d31c",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.445816Z",
+          "author": "Автор РК3",
+          "id": 42,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:13.455575Z",
+          "updated_at": "2026-12-12T11:18:13.519154Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.done.new",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "done",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:13.519154Z"
+        },
+        "after": {
+          "status": "done",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:13.519154Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.done.in_progress",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-36ea447c30cf",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.579381Z",
+          "author": "Автор РК3",
+          "id": 43,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:13.589255Z",
+          "updated_at": "2026-12-12T11:18:13.656596Z"
+        },
+        "after": {
+          "title": "rk3-36ea447c30cf",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.579381Z",
+          "author": "Автор РК3",
+          "id": 43,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:13.589255Z",
+          "updated_at": "2026-12-12T11:18:13.656596Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.done.in_progress",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "done",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:13.656596Z"
+        },
+        "after": {
+          "status": "done",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:13.656596Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.done.on_review",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-e5bbeb76030c",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.705943Z",
+          "author": "Автор РК3",
+          "id": 44,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:13.716515Z",
+          "updated_at": "2026-12-12T11:18:13.786424Z"
+        },
+        "after": {
+          "title": "rk3-e5bbeb76030c",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.705943Z",
+          "author": "Автор РК3",
+          "id": 44,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:13.716515Z",
+          "updated_at": "2026-12-12T11:18:13.786424Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.done.on_review",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "done",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:13.786424Z"
+        },
+        "after": {
+          "status": "done",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:13.786424Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.done.done",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-21655813c57e",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.834759Z",
+          "author": "Автор РК3",
+          "id": 45,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:13.844296Z",
+          "updated_at": "2026-12-12T11:18:13.911640Z"
+        },
+        "after": {
+          "title": "rk3-21655813c57e",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.834759Z",
+          "author": "Автор РК3",
+          "id": 45,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:13.844296Z",
+          "updated_at": "2026-12-12T11:18:13.911640Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.done.done",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "done",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:13.911640Z"
+        },
+        "after": {
+          "status": "done",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:13.911640Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.done.rejected",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-78f1f91bc279",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.958952Z",
+          "author": "Автор РК3",
+          "id": 46,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:13.968259Z",
+          "updated_at": "2026-12-12T11:18:14.035510Z"
+        },
+        "after": {
+          "title": "rk3-78f1f91bc279",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:13.958952Z",
+          "author": "Автор РК3",
+          "id": 46,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:13.968259Z",
+          "updated_at": "2026-12-12T11:18:14.035510Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.done.rejected",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "done",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:14.035510Z"
+        },
+        "after": {
+          "status": "done",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:14.035510Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.rejected.new",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-fae0eb744c1d",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.084544Z",
+          "author": "Автор РК3",
+          "id": 47,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:14.095459Z",
+          "updated_at": "2026-12-12T11:18:14.145879Z"
+        },
+        "after": {
+          "title": "rk3-fae0eb744c1d",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.084544Z",
+          "author": "Автор РК3",
+          "id": 47,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:14.095459Z",
+          "updated_at": "2026-12-12T11:18:14.145879Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.rejected.new",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "rejected",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:14.145879Z"
+        },
+        "after": {
+          "status": "rejected",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:14.145879Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.rejected.in_progress",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-a6d6bdd31fdf",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.196675Z",
+          "author": "Автор РК3",
+          "id": 48,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:14.206638Z",
+          "updated_at": "2026-12-12T11:18:14.253290Z"
+        },
+        "after": {
+          "title": "rk3-a6d6bdd31fdf",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.196675Z",
+          "author": "Автор РК3",
+          "id": 48,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:14.206638Z",
+          "updated_at": "2026-12-12T11:18:14.253290Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.rejected.in_progress",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "rejected",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:14.253290Z"
+        },
+        "after": {
+          "status": "rejected",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:14.253290Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.rejected.on_review",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-0397659a8474",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.301473Z",
+          "author": "Автор РК3",
+          "id": 49,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:14.313522Z",
+          "updated_at": "2026-12-12T11:18:14.361305Z"
+        },
+        "after": {
+          "title": "rk3-0397659a8474",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.301473Z",
+          "author": "Автор РК3",
+          "id": 49,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:14.313522Z",
+          "updated_at": "2026-12-12T11:18:14.361305Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.rejected.on_review",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "rejected",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:14.361305Z"
+        },
+        "after": {
+          "status": "rejected",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:14.361305Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.rejected.done",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-7d8a3bc71c3c",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.411605Z",
+          "author": "Автор РК3",
+          "id": 50,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:14.421658Z",
+          "updated_at": "2026-12-12T11:18:14.472711Z"
+        },
+        "after": {
+          "title": "rk3-7d8a3bc71c3c",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.411605Z",
+          "author": "Автор РК3",
+          "id": 50,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:14.421658Z",
+          "updated_at": "2026-12-12T11:18:14.472711Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.rejected.done",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "rejected",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:14.472711Z"
+        },
+        "after": {
+          "status": "rejected",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:14.472711Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "state.rejected.rejected",
+      "status": "PASS",
+      "expected": "4xx и неизменный объект",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-aaf00b019446",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.522013Z",
+          "author": "Автор РК3",
+          "id": 51,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:14.532157Z",
+          "updated_at": "2026-12-12T11:18:14.578816Z"
+        },
+        "after": {
+          "title": "rk3-aaf00b019446",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.522013Z",
+          "author": "Автор РК3",
+          "id": 51,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:14.532157Z",
+          "updated_at": "2026-12-12T11:18:14.578816Z"
+        }
+      },
+      "recommendation": "Применять граф переходов атомарно до записи изменений."
+    },
+    {
+      "module": 6,
+      "check": "integrity.state.rejected.rejected",
+      "status": "PASS",
+      "expected": "Все поля снимка сохранены",
+      "actual": {
+        "before": {
+          "status": "rejected",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:14.578816Z"
+        },
+        "after": {
+          "status": "rejected",
+          "assignee": "Исполнитель РК3",
+          "to_department": "Юридический",
+          "description": "HTTP-аудит РК3",
+          "updated_at": "2026-12-12T11:18:14.578816Z"
+        }
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "reject.comment.in_progress",
+      "status": "PASS",
+      "expected": "Отклонение без комментария запрещено",
+      "actual": 422,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "reject.comment.on_review",
+      "status": "PASS",
+      "expected": "Отклонение без комментария запрещено",
+      "actual": 422,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "transfer.new",
+      "status": "PASS",
+      "expected": "Передача сбрасывает статус/исполнителя, терминальные задачи неизменяемы",
+      "actual": 200,
+      "evidence": {
+        "before": {
+          "title": "rk3-8c77109d16df",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.822000Z",
+          "author": "Автор РК3",
+          "id": 54,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:14.831691Z",
+          "updated_at": "2026-12-12T11:18:14.831691Z"
+        },
+        "after": {
+          "title": "rk3-8c77109d16df",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Операционный",
+          "assignee": null,
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.822000Z",
+          "author": "Автор РК3",
+          "id": 54,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:14.831691Z",
+          "updated_at": "2026-12-12T11:18:14.872521Z"
+        }
+      },
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "transfer.in_progress",
+      "status": "PASS",
+      "expected": "Передача сбрасывает статус/исполнителя, терминальные задачи неизменяемы",
+      "actual": 200,
+      "evidence": {
+        "before": {
+          "title": "rk3-2c2902615052",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.897473Z",
+          "author": "Автор РК3",
+          "id": 55,
+          "status": "in_progress",
+          "created_at": "2026-12-12T11:18:14.913365Z",
+          "updated_at": "2026-12-12T11:18:14.936405Z"
+        },
+        "after": {
+          "title": "rk3-2c2902615052",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Операционный",
+          "assignee": null,
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.897473Z",
+          "author": "Автор РК3",
+          "id": 55,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:14.913365Z",
+          "updated_at": "2026-12-12T11:18:14.971048Z"
+        }
+      },
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "transfer.on_review",
+      "status": "PASS",
+      "expected": "Передача сбрасывает статус/исполнителя, терминальные задачи неизменяемы",
+      "actual": 200,
+      "evidence": {
+        "before": {
+          "title": "rk3-b58cf002e23b",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.997050Z",
+          "author": "Автор РК3",
+          "id": 56,
+          "status": "on_review",
+          "created_at": "2026-12-12T11:18:15.006691Z",
+          "updated_at": "2026-12-12T11:18:15.053701Z"
+        },
+        "after": {
+          "title": "rk3-b58cf002e23b",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Операционный",
+          "assignee": null,
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:14.997050Z",
+          "author": "Автор РК3",
+          "id": 56,
+          "status": "new",
+          "created_at": "2026-12-12T11:18:15.006691Z",
+          "updated_at": "2026-12-12T11:18:15.086886Z"
+        }
+      },
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "transfer.done",
+      "status": "PASS",
+      "expected": "Передача сбрасывает статус/исполнителя, терминальные задачи неизменяемы",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-90fa62eb1e73",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:15.112366Z",
+          "author": "Автор РК3",
+          "id": 57,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:15.121946Z",
+          "updated_at": "2026-12-12T11:18:15.195825Z"
+        },
+        "after": {
+          "title": "rk3-90fa62eb1e73",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:15.112366Z",
+          "author": "Автор РК3",
+          "id": 57,
+          "status": "done",
+          "created_at": "2026-12-12T11:18:15.121946Z",
+          "updated_at": "2026-12-12T11:18:15.195825Z"
+        }
+      },
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "transfer.rejected",
+      "status": "PASS",
+      "expected": "Передача сбрасывает статус/исполнителя, терминальные задачи неизменяемы",
+      "actual": 409,
+      "evidence": {
+        "before": {
+          "title": "rk3-3acef96c0077",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:15.247522Z",
+          "author": "Автор РК3",
+          "id": 58,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:15.257178Z",
+          "updated_at": "2026-12-12T11:18:15.304011Z"
+        },
+        "after": {
+          "title": "rk3-3acef96c0077",
+          "description": "HTTP-аудит РК3",
+          "from_department": "Кредитный",
+          "to_department": "Юридический",
+          "assignee": "Исполнитель РК3",
+          "priority": "medium",
+          "deadline": "2026-12-14T11:18:15.247522Z",
+          "author": "Автор РК3",
+          "id": 58,
+          "status": "rejected",
+          "created_at": "2026-12-12T11:18:15.257178Z",
+          "updated_at": "2026-12-12T11:18:15.304011Z"
+        }
+      },
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "filters.department",
+      "status": "PASS",
+      "expected": "Список содержит созданную задачу и только подходящие записи",
+      "actual": {
+        "status": 200,
+        "items": 52
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "filters.status",
+      "status": "PASS",
+      "expected": "Список содержит созданную задачу и только подходящие записи",
+      "actual": {
+        "status": 200,
+        "items": 31
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "filters.priority",
+      "status": "PASS",
+      "expected": "Список содержит созданную задачу и только подходящие записи",
+      "actual": {
+        "status": 200,
+        "items": 58
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 5,
+      "check": "filters.assignee",
+      "status": "PASS",
+      "expected": "Список содержит созданную задачу и только подходящие записи",
+      "actual": {
+        "status": 200,
+        "items": 58
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 7,
+      "check": "concurrency.claim",
+      "status": "PASS",
+      "expected": "Один успех, 4xx остальных, in_progress, одна запись аудита",
+      "actual": {
+        "repetitions": 20,
+        "violation_rate": 0.0
+      },
+      "evidence": {
+        "runs": [
+          {
+            "codes": [
+              409,
+              409,
+              409,
+              409,
+              200
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              409,
+              200,
+              409,
+              409
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              200,
+              409,
+              409,
+              409
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              409,
+              409,
+              409,
+              200
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              409,
+              409,
+              409,
+              200
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              200,
+              409,
+              409,
+              409
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              409,
+              409,
+              409,
+              200
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              200,
+              409,
+              409,
+              409
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              200,
+              409,
+              409,
+              409
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              409,
+              409,
+              409,
+              200
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              200,
+              409,
+              409,
+              409
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              200,
+              409,
+              409,
+              409,
+              409
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              409,
+              409,
+              200,
+              409
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              200,
+              409,
+              409,
+              409,
+              409
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              409,
+              409,
+              409,
+              200
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              409,
+              409,
+              200,
+              409
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              409,
+              409,
+              409,
+              200
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              409,
+              409,
+              200,
+              409
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              409,
+              200,
+              409,
+              409
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          },
+          {
+            "codes": [
+              409,
+              409,
+              409,
+              409,
+              200
+            ],
+            "status": "in_progress",
+            "audit_count": 1,
+            "ok": true
+          }
+        ]
+      },
+      "recommendation": ""
+    },
+    {
+      "module": 8,
+      "check": "events.task_created",
+      "status": "PASS",
+      "expected": "Одно уведомление и полная запись аудита; deadline_near — уведомление",
+      "actual": {
+        "notifications": 1,
+        "audit": 1
+      },
+      "evidence": {
+        "notifications": [
+          {
+            "event_id": "efb38ee8921143b694f5653afc730af0",
+            "task_id": 83,
+            "department": "Юридический",
+            "recipient": "Исполнитель РК3",
+            "action": "task_created",
+            "text": "Новая задача · №83 «rk3-8202c577f40c»",
+            "created_at": "2026-12-12T11:18:23.960537Z",
+            "id": 171,
+            "is_read": false
+          }
+        ],
+        "audit": [
+          {
+            "event_id": "efb38ee8921143b694f5653afc730af0",
+            "task_id": 83,
+            "action": "task_created",
+            "actor": "Автор РК3",
+            "old_value": null,
+            "new_value": {
+              "title": "rk3-8202c577f40c",
+              "description": "HTTP-аудит РК3",
+              "from_department": "Кредитный",
+              "to_department": "Юридический",
+              "assignee": "Исполнитель РК3",
+              "priority": "medium",
+              "deadline": "2026-12-14T11:18:23.950004Z",
+              "author": "Автор РК3",
+              "id": 83,
+              "status": "new",
+              "created_at": "2026-12-12T11:18:23.960537Z",
+              "updated_at": "2026-12-12T11:18:23.960537Z"
+            },
+            "timestamp": "2026-12-12T11:18:23.960537Z",
+            "id": 171
+          }
+        ]
+      },
+      "recommendation": "Обеспечить доставку и идемпотентность по event_id."
+    },
+    {
+      "module": 8,
+      "check": "events.status_changed",
+      "status": "PASS",
+      "expected": "Одно уведомление и полная запись аудита; deadline_near — уведомление",
+      "actual": {
+        "notifications": 1,
+        "audit": 1
+      },
+      "evidence": {
+        "notifications": [
+          {
+            "event_id": "bd5c1a34fd1546d0bf825b70d3bb5a95",
+            "task_id": 84,
+            "department": "Юридический",
+            "recipient": "Исполнитель РК3",
+            "action": "status_changed",
+            "text": "Статус изменён · №84 «rk3-fb952aa753f1»",
+            "created_at": "2026-12-12T11:18:24.332485Z",
+            "id": 173,
+            "is_read": false
+          }
+        ],
+        "audit": [
+          {
+            "event_id": "bd5c1a34fd1546d0bf825b70d3bb5a95",
+            "task_id": 84,
+            "action": "status_changed",
+            "actor": "Автор РК3",
+            "old_value": {
+              "title": "rk3-fb952aa753f1",
+              "description": "HTTP-аудит РК3",
+              "from_department": "Кредитный",
+              "to_department": "Юридический",
+              "assignee": "Исполнитель РК3",
+              "priority": "medium",
+              "deadline": "2026-12-14T11:18:24.291748Z",
+              "author": "Автор РК3",
+              "id": 84,
+              "status": "new",
+              "created_at": "2026-12-12T11:18:24.305430Z",
+              "updated_at": "2026-12-12T11:18:24.305430Z"
+            },
+            "new_value": {
+              "title": "rk3-fb952aa753f1",
+              "description": "HTTP-аудит РК3",
+              "from_department": "Кредитный",
+              "to_department": "Юридический",
+              "assignee": "Исполнитель РК3",
+              "priority": "medium",
+              "deadline": "2026-12-14T11:18:24.291748Z",
+              "author": "Автор РК3",
+              "id": 84,
+              "status": "in_progress",
+              "created_at": "2026-12-12T11:18:24.305430Z",
+              "updated_at": "2026-12-12T11:18:24.332485Z"
+            },
+            "timestamp": "2026-12-12T11:18:24.332485Z",
+            "id": 173
+          }
+        ]
+      },
+      "recommendation": "Обеспечить доставку и идемпотентность по event_id."
+    },
+    {
+      "module": 8,
+      "check": "events.deadline_near",
+      "status": "PASS",
+      "expected": "Одно уведомление и полная запись аудита; deadline_near — уведомление",
+      "actual": {
+        "notifications": 1,
+        "audit": 0
+      },
+      "evidence": {
+        "notifications": [
+          {
+            "event_id": "dd269bd655859141006a14a031b13b81fae9aeb1afc04b33ca134590a2ac1bfe",
+            "task_id": 85,
+            "department": "Юридический",
+            "recipient": "Исполнитель РК3",
+            "action": "deadline_near",
+            "text": "Приближается срок · №85 «rk3-75eb92813770»",
+            "created_at": "2026-12-12T11:18:24.715680Z",
+            "id": 175,
+            "is_read": false
+          }
+        ],
+        "audit": []
+      },
+      "recommendation": "Обеспечить доставку и идемпотентность по event_id."
+    },
+    {
+      "module": 8,
+      "check": "notifications.read",
+      "status": "PASS",
+      "expected": "Прочитанность сохраняется",
+      "actual": 200,
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 8,
+      "check": "audit.filter_actor",
+      "status": "PASS",
+      "expected": "Фильтр actor возвращает записи выбранного автора",
+      "actual": {
+        "status": 200,
+        "items": 175
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 9,
+      "check": "performance.task./health",
+      "status": "PASS",
+      "expected": "Не менее 50 ответов 200; медиана и P95",
+      "actual": {
+        "samples": 50,
+        "median_ms": 1.849,
+        "p95_ms": 2.974,
+        "non_200": 0
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 9,
+      "check": "performance.task./tasks",
+      "status": "PASS",
+      "expected": "Не менее 50 ответов 200; медиана и P95",
+      "actual": {
+        "samples": 50,
+        "median_ms": 13.656,
+        "p95_ms": 16.533,
+        "non_200": 0
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 9,
+      "check": "performance.notification./health",
+      "status": "PASS",
+      "expected": "Не менее 50 ответов 200; медиана и P95",
+      "actual": {
+        "samples": 50,
+        "median_ms": 1.84,
+        "p95_ms": 2.785,
+        "non_200": 0
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 9,
+      "check": "performance.audit./health",
+      "status": "PASS",
+      "expected": "Не менее 50 ответов 200; медиана и P95",
+      "actual": {
+        "samples": 50,
+        "median_ms": 1.786,
+        "p95_ms": 1.988,
+        "non_200": 0
+      },
+      "evidence": {},
+      "recommendation": ""
+    },
+    {
+      "module": 10,
+      "check": "policy.revocation",
+      "status": "POLICY_FAIL",
+      "expected": "Старый JWT получает 401/403",
+      "actual": {
+        "before": 200,
+        "after": 200
+      },
+      "evidence": {},
+      "recommendation": ""
+    }
+  ]
+}

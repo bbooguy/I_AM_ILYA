@@ -1,0 +1,2326 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<title>РК-3 · HTTP-аудит</title><style>
+body{font:15px/1.5 system-ui;margin:2rem;color:#203449;background:#f3f5f8}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:white;font-size:14px}
+td,th{border:1px solid #cbd6df;padding:.5rem;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+th:nth-child(1){width:6%}th:nth-child(2){width:22%}th:nth-child(3){width:14%}
+th:nth-child(4){width:19%}th:nth-child(5){width:25%}th:nth-child(6){width:14%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:40rem}
+.PASS{color:#176442}.FAIL,.POLICY_FAIL{color:#a22626}.SKIP{color:#665619}.ERROR{color:#8546a0}
+</style><h1>Проверка внешнего HTTP API</h1><p>{&quot;PASS&quot;: 128, &quot;SKIP&quot;: 10, &quot;FAIL&quot;: 3, &quot;POLICY_FAIL&quot;: 1}</p>
+<table><thead><tr><th>Модуль</th><th>Проверка</th><th>Вердикт</th><th>Ожидание</th>
+<th>Ответ и данные</th><th>Рекомендация</th></tr></thead><tbody><tr><td>1</td><td>health.task</td><td class="PASS">PASS</td><td>200, JSON status=ok</td><td><pre>{
+  &quot;status&quot;: 200,
+  &quot;elapsed_ms&quot;: 8.398583000598592
+}</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;status&quot;: {
+    &quot;status&quot;: &quot;ok&quot;
+  }
+}</pre></details></td><td>Проверить запуск сервиса и маршрут health.</td></tr><tr><td>1</td><td>openapi.task</td><td class="PASS">PASS</td><td>Обязательные маршруты присутствуют</td><td><pre>{
+  &quot;missing&quot;: []
+}</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;routes&quot;: {
+    &quot;/health&quot;: [
+      &quot;get&quot;
+    ],
+    &quot;/tasks&quot;: [
+      &quot;get&quot;,
+      &quot;post&quot;
+    ],
+    &quot;/tasks/{task_id}&quot;: [
+      &quot;get&quot;,
+      &quot;patch&quot;
+    ],
+    &quot;/tasks/{task_id}/status&quot;: [
+      &quot;patch&quot;
+    ],
+    &quot;/tasks/{task_id}/transfer&quot;: [
+      &quot;post&quot;
+    ],
+    &quot;/tasks/{task_id}/comments&quot;: [
+      &quot;get&quot;,
+      &quot;post&quot;
+    ]
+  }
+}</pre></details></td><td></td></tr><tr><td>1</td><td>health.notification</td><td class="PASS">PASS</td><td>200, JSON status=ok</td><td><pre>{
+  &quot;status&quot;: 200,
+  &quot;elapsed_ms&quot;: 3.455957999904058
+}</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;status&quot;: {
+    &quot;status&quot;: &quot;ok&quot;
+  }
+}</pre></details></td><td>Проверить запуск сервиса и маршрут health.</td></tr><tr><td>1</td><td>openapi.notification</td><td class="PASS">PASS</td><td>Обязательные маршруты присутствуют</td><td><pre>{
+  &quot;missing&quot;: []
+}</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;routes&quot;: {
+    &quot;/health&quot;: [
+      &quot;get&quot;
+    ],
+    &quot;/events&quot;: [
+      &quot;post&quot;
+    ],
+    &quot;/notifications&quot;: [
+      &quot;get&quot;
+    ],
+    &quot;/notifications/{notification_id}/read&quot;: [
+      &quot;post&quot;
+    ]
+  }
+}</pre></details></td><td></td></tr><tr><td>1</td><td>health.audit</td><td class="PASS">PASS</td><td>200, JSON status=ok</td><td><pre>{
+  &quot;status&quot;: 200,
+  &quot;elapsed_ms&quot;: 3.586082999390783
+}</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;status&quot;: {
+    &quot;status&quot;: &quot;ok&quot;
+  }
+}</pre></details></td><td>Проверить запуск сервиса и маршрут health.</td></tr><tr><td>1</td><td>openapi.audit</td><td class="PASS">PASS</td><td>Обязательные маршруты присутствуют</td><td><pre>{
+  &quot;missing&quot;: []
+}</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;routes&quot;: {
+    &quot;/health&quot;: [
+      &quot;get&quot;
+    ],
+    &quot;/events&quot;: [
+      &quot;post&quot;
+    ],
+    &quot;/audit&quot;: [
+      &quot;get&quot;
+    ]
+  }
+}</pre></details></td><td></td></tr><tr><td>1</td><td>health.directory</td><td class="PASS">PASS</td><td>200, JSON status=ok</td><td><pre>{
+  &quot;status&quot;: 200,
+  &quot;elapsed_ms&quot;: 3.516541999488254
+}</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;status&quot;: {
+    &quot;status&quot;: &quot;ok&quot;
+  }
+}</pre></details></td><td>Проверить запуск сервиса и маршрут health.</td></tr><tr><td>1</td><td>openapi.directory</td><td class="PASS">PASS</td><td>Обязательные маршруты присутствуют</td><td><pre>{
+  &quot;missing&quot;: []
+}</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;routes&quot;: {
+    &quot;/health&quot;: [
+      &quot;get&quot;
+    ],
+    &quot;/auth/login&quot;: [
+      &quot;post&quot;
+    ],
+    &quot;/auth/verify&quot;: [
+      &quot;get&quot;
+    ],
+    &quot;/departments&quot;: [
+      &quot;get&quot;
+    ],
+    &quot;/employees&quot;: [
+      &quot;get&quot;
+    ],
+    &quot;/employees/{login}&quot;: [
+      &quot;patch&quot;
+    ]
+  }
+}</pre></details></td><td></td></tr><tr><td>8</td><td>audit.append_only</td><td class="PASS">PASS</td><td>У журнала нет PUT/PATCH/DELETE</td><td><pre>[]</pre></td><td></td></tr><tr><td>2</td><td>auth.missing</td><td class="PASS">PASS</td><td>401 без действительного JWT</td><td><pre>401</pre></td><td>Проверять подпись и срок JWT до чтения задач.</td></tr><tr><td>2</td><td>auth.corrupt</td><td class="PASS">PASS</td><td>401 без действительного JWT</td><td><pre>401</pre></td><td>Проверять подпись и срок JWT до чтения задач.</td></tr><tr><td>2</td><td>auth.expired_claim_untrusted</td><td class="PASS">PASS</td><td>401 без действительного JWT</td><td><pre>401</pre></td><td>Проверять подпись и срок JWT до чтения задач.</td></tr><tr><td>2</td><td>login.author</td><td class="PASS">PASS</td><td>JWT при верных данных</td><td><pre>200</pre></td><td></td></tr><tr><td>2</td><td>login.assignee</td><td class="PASS">PASS</td><td>JWT при верных данных</td><td><pre>200</pre></td><td></td></tr><tr><td>2</td><td>login.outsider</td><td class="PASS">PASS</td><td>JWT при верных данных</td><td><pre>200</pre></td><td></td></tr><tr><td>2</td><td>login.admin</td><td class="PASS">PASS</td><td>JWT при верных данных</td><td><pre>200</pre></td><td></td></tr><tr><td>2</td><td>login.employee</td><td class="PASS">PASS</td><td>JWT при верных данных</td><td><pre>200</pre></td><td></td></tr><tr><td>2</td><td>login.wrong</td><td class="PASS">PASS</td><td>Отказ входа</td><td><pre>401</pre></td><td></td></tr><tr><td>2</td><td>auth.expiry_lifecycle</td><td class="PASS">PASS</td><td>Выданный сервером JWT: 200 до exp, 401 после exp</td><td><pre>{
+  &quot;before&quot;: 200,
+  &quot;after&quot;: 401,
+  &quot;wait_seconds&quot;: 1.383
+}</pre></td><td></td></tr><tr><td>2</td><td>auth.signature</td><td class="PASS">PASS</td><td>401 после изменения подписи действующего JWT</td><td><pre>401</pre></td><td></td></tr><tr><td>3</td><td>access.author.create</td><td class="PASS">PASS</td><td>Автор может создать задачу</td><td><pre>{
+  &quot;task_id&quot;: 1
+}</pre></td><td></td></tr><tr><td>3</td><td>access.author.read</td><td class="PASS">PASS</td><td>[200]</td><td><pre>200</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-1e499ace0f0b&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.297857Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 2,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.308035Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.308035Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-1e499ace0f0b&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.297857Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 2,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.308035Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.308035Z&quot;
+  },
+  &quot;body&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-1e499ace0f0b\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:43.297857Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:2,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:43.308035Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:43.308035Z\&quot;}&quot;
+}</pre></details></td><td>Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса.</td></tr><tr><td>3</td><td>access.assignee.read</td><td class="PASS">PASS</td><td>[200]</td><td><pre>200</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-316fbcfded0c&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.354849Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 3,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.364072Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.364072Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-316fbcfded0c&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.354849Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 3,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.364072Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.364072Z&quot;
+  },
+  &quot;body&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-316fbcfded0c\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:43.354849Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:3,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:43.364072Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:43.364072Z\&quot;}&quot;
+}</pre></details></td><td>Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса.</td></tr><tr><td>3</td><td>access.assignee.claim</td><td class="PASS">PASS</td><td>[200]</td><td><pre>200</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-0f4fcef694d8&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.413422Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 4,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.423354Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.423354Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-0f4fcef694d8&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.413422Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 4,
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.423354Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.461051Z&quot;
+  },
+  &quot;body&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-0f4fcef694d8\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:43.413422Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:4,\&quot;status\&quot;:\&quot;in_progress\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:43.423354Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:43.461051Z\&quot;}&quot;
+}</pre></details></td><td>Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса.</td></tr><tr><td>3</td><td>access.outsider.claim</td><td class="PASS">PASS</td><td>[403, 404]</td><td><pre>403</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-304ba5b8005f&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.484041Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 5,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.493650Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.493650Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-304ba5b8005f&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.484041Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 5,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.493650Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.493650Z&quot;
+  },
+  &quot;body&quot;: &quot;{\&quot;detail\&quot;:\&quot;Different department\&quot;}&quot;
+}</pre></details></td><td>Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса.</td></tr><tr><td>3</td><td>access.author.done</td><td class="PASS">PASS</td><td>[200]</td><td><pre>200</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-5ef7730272c2&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.542464Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 6,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.551375Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.593981Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-5ef7730272c2&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.542464Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 6,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.551375Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.624383Z&quot;
+  },
+  &quot;body&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-5ef7730272c2\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:43.542464Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:6,\&quot;status\&quot;:\&quot;done\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:43.551375Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:43.624383Z\&quot;}&quot;
+}</pre></details></td><td>Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса.</td></tr><tr><td>3</td><td>access.assignee.done</td><td class="PASS">PASS</td><td>[403]</td><td><pre>403</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-9a2d6a94828a&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.648772Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 7,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.663028Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.724239Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-9a2d6a94828a&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.648772Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 7,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.663028Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.724239Z&quot;
+  },
+  &quot;body&quot;: &quot;{\&quot;detail\&quot;:\&quot;Задачу может закрыть автор или менеджер отдела-инициатора\&quot;}&quot;
+}</pre></details></td><td>Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса.</td></tr><tr><td>3</td><td>access.outsider.done</td><td class="PASS">PASS</td><td>[403]</td><td><pre>403</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-daed59ed85bd&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.774147Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 8,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.785661Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.837780Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-daed59ed85bd&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.774147Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 8,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.785661Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.837780Z&quot;
+  },
+  &quot;body&quot;: &quot;{\&quot;detail\&quot;:\&quot;Different department\&quot;}&quot;
+}</pre></details></td><td>Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса.</td></tr><tr><td>3</td><td>access.admin.done</td><td class="SKIP">SKIP</td><td>Уточнить право роли</td><td><pre>&quot;Оракул не задан&quot;</pre></td><td></td></tr><tr><td>3</td><td>access.outsider.transfer</td><td class="PASS">PASS</td><td>[403, 404]</td><td><pre>403</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-ee6b2450d0e7&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.908448Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 9,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.917844Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.917844Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-ee6b2450d0e7&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.908448Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 9,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.917844Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.917844Z&quot;
+  },
+  &quot;body&quot;: &quot;{\&quot;detail\&quot;:\&quot;Different department\&quot;}&quot;
+}</pre></details></td><td>Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса.</td></tr><tr><td>3</td><td>access.outsider.read</td><td class="PASS">PASS</td><td>[403, 404]</td><td><pre>403</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-05d46925301b&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.979578Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 10,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.989042Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.989042Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-05d46925301b&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:43.979578Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 10,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:43.989042Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:43.989042Z&quot;
+  },
+  &quot;body&quot;: &quot;{\&quot;detail\&quot;:\&quot;Different department\&quot;}&quot;
+}</pre></details></td><td>Проверять роль и принадлежность объекта по JWT, не доверять actor из тела запроса.</td></tr><tr><td>3</td><td>access.admin.create</td><td class="SKIP">SKIP</td><td>Уточнить право роли</td><td><pre>&quot;Оракул не задан&quot;</pre></td><td></td></tr><tr><td>3</td><td>access.admin.read</td><td class="SKIP">SKIP</td><td>Уточнить право роли</td><td><pre>&quot;Оракул не задан&quot;</pre></td><td></td></tr><tr><td>3</td><td>access.admin.claim</td><td class="SKIP">SKIP</td><td>Уточнить право роли</td><td><pre>&quot;Оракул не задан&quot;</pre></td><td></td></tr><tr><td>3</td><td>access.admin.transfer</td><td class="SKIP">SKIP</td><td>Уточнить право роли</td><td><pre>&quot;Оракул не задан&quot;</pre></td><td></td></tr><tr><td>3</td><td>access.author.claim</td><td class="SKIP">SKIP</td><td>Уточнить право роли</td><td><pre>&quot;Оракул не задан&quot;</pre></td><td></td></tr><tr><td>3</td><td>access.author.transfer</td><td class="SKIP">SKIP</td><td>Уточнить право роли</td><td><pre>&quot;Оракул не задан&quot;</pre></td><td></td></tr><tr><td>3</td><td>access.assignee.create</td><td class="SKIP">SKIP</td><td>Уточнить право роли</td><td><pre>&quot;Оракул не задан&quot;</pre></td><td></td></tr><tr><td>3</td><td>access.assignee.transfer</td><td class="SKIP">SKIP</td><td>Уточнить право роли</td><td><pre>&quot;Оракул не задан&quot;</pre></td><td></td></tr><tr><td>3</td><td>access.outsider.create</td><td class="SKIP">SKIP</td><td>Уточнить право роли</td><td><pre>&quot;Оракул не задан&quot;</pre></td><td></td></tr><tr><td>3</td><td>access.idor</td><td class="PASS">PASS</td><td>Чужой отдел получает 403/404 без утечки</td><td><pre>{
+  &quot;status&quot;: 403,
+  &quot;title_leaked&quot;: false
+}</pre></td><td>Связывать текущего пользователя с отделом и объектом.</td></tr><tr><td>4</td><td>fuzz.valid</td><td class="PASS">PASS</td><td>2xx</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-20bf3233cb3d\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:44.075178Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:12,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.085979Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.085979Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.title.0</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;string_too_short\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;title\&quot;],\&quot;msg\&quot;:\&quot;String should have at least 1 character\&quot;,\&quot;input\&quot;:\&quot;\&quot;,\&quot;ctx\&quot;:{\&quot;min_length\&quot;:1}}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.title.1</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: null,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;string_type\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;title\&quot;],\&quot;msg\&quot;:\&quot;Input should be a valid string\&quot;,\&quot;input\&quot;:null}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.title.2</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: 17,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;string_type\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;title\&quot;],\&quot;msg\&quot;:\&quot;Input should be a valid string\&quot;,\&quot;input\&quot;:17}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.title.3</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;string_too_long\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;title\&quot;],\&quot;msg\&quot;:\&quot;String should have at most 200 characters\&quot;,\&quot;input\&quot;:\&quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\&quot;,\&quot;ctx\&quot;:{\&quot;max_length\&quot;:200}}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.priority.0</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;urgent&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;literal_error\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;priority\&quot;],\&quot;msg\&quot;:\&quot;Input should be &#x27;low&#x27;, &#x27;medium&#x27;, &#x27;high&#x27; or &#x27;critical&#x27;\&quot;,\&quot;input\&quot;:\&quot;urgent\&quot;,\&quot;ctx\&quot;:{\&quot;expected\&quot;:\&quot;&#x27;low&#x27;, &#x27;medium&#x27;, &#x27;high&#x27; or &#x27;critical&#x27;\&quot;}}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.priority.1</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;literal_error\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;priority\&quot;],\&quot;msg\&quot;:\&quot;Input should be &#x27;low&#x27;, &#x27;medium&#x27;, &#x27;high&#x27; or &#x27;critical&#x27;\&quot;,\&quot;input\&quot;:\&quot;\&quot;,\&quot;ctx\&quot;:{\&quot;expected\&quot;:\&quot;&#x27;low&#x27;, &#x27;medium&#x27;, &#x27;high&#x27; or &#x27;critical&#x27;\&quot;}}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.priority.2</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: 4,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;literal_error\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;priority\&quot;],\&quot;msg\&quot;:\&quot;Input should be &#x27;low&#x27;, &#x27;medium&#x27;, &#x27;high&#x27; or &#x27;critical&#x27;\&quot;,\&quot;input\&quot;:4,\&quot;ctx\&quot;:{\&quot;expected\&quot;:\&quot;&#x27;low&#x27;, &#x27;medium&#x27;, &#x27;high&#x27; or &#x27;critical&#x27;\&quot;}}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.deadline.0</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-13-45&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;datetime_from_date_parsing\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;deadline\&quot;],\&quot;msg\&quot;:\&quot;Input should be a valid datetime or date, month value is outside expected range of 1-12\&quot;,\&quot;input\&quot;:\&quot;2026-13-45\&quot;,\&quot;ctx\&quot;:{\&quot;error\&quot;:\&quot;month value is outside expected range of 1-12\&quot;}}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.deadline.1</td><td class="FAIL">FAIL</td><td>4xx</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: 2
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-20bf3233cb3d\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;1970-01-01T00:00:02Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:13,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.204476Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.204476Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.to_department.0</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;string_too_short\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;to_department\&quot;],\&quot;msg\&quot;:\&quot;String should have at least 1 character\&quot;,\&quot;input\&quot;:\&quot;\&quot;,\&quot;ctx\&quot;:{\&quot;min_length\&quot;:1}}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.to_department.1</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: null,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;string_type\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;to_department\&quot;],\&quot;msg\&quot;:\&quot;Input should be a valid string\&quot;,\&quot;input\&quot;:null}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.to_department.2</td><td class="PASS">PASS</td><td>Без 5xx, правило требует уточнения</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;\u0000&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-20bf3233cb3d\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;\\u0000\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:44.075178Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:14,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.246234Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.246234Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.to_department.3</td><td class="PASS">PASS</td><td>Без 5xx, правило требует уточнения</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;&#x27; OR 1=1 --&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-20bf3233cb3d\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;&#x27; OR 1=1 --\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:44.075178Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:15,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.267610Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.267610Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.to_department.4</td><td class="PASS">PASS</td><td>Без 5xx, правило требует уточнения</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;不存在&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-20bf3233cb3d\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;不存在\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:44.075178Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:16,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.288652Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.288652Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.priority.valid.low</td><td class="PASS">PASS</td><td>2xx</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;low&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-20bf3233cb3d\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;low\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:44.075178Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:17,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.312660Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.312660Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.priority.valid.high</td><td class="PASS">PASS</td><td>2xx</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;high&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-20bf3233cb3d\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;high\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:44.075178Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:18,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.333797Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.333797Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.priority.valid.critical</td><td class="PASS">PASS</td><td>2xx</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;critical&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-20bf3233cb3d\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;critical\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:44.075178Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:19,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.357651Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.357651Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.title.very_long</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;string_too_long\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;title\&quot;],\&quot;msg\&quot;:\&quot;String should have at most 200 characters\&quot;,\&quot;input\&quot;:\&quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.department.same</td><td class="PASS">PASS</td><td>Без 5xx, правило требует уточнения</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Кредитный&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-20bf3233cb3d\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Кредитный\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:44.075178Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:20,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.398675Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.398675Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.optional.absent</td><td class="PASS">PASS</td><td>2xx</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-20bf3233cb3d\&quot;,\&quot;description\&quot;:\&quot;\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:null,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:44.075178Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:21,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.421409Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.421409Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.deadline.past</td><td class="PASS">PASS</td><td>Без 5xx, правило требует уточнения</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2020-01-01T00:00:00Z&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-20bf3233cb3d\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2020-01-01T00:00:00Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:22,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.445036Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.445036Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.deadline.leap</td><td class="PASS">PASS</td><td>Без 5xx, правило требует уточнения</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2028-02-29T12:00:00Z&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-20bf3233cb3d\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2028-02-29T12:00:00Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:23,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.466749Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.466749Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.deadline.now</td><td class="PASS">PASS</td><td>Без 5xx, правило требует уточнения</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-12T11:18:44.434558+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;rk3-20bf3233cb3d\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-12T11:18:44.434558Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:24,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.489629Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.489629Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.priority.boundary.&#x27;HIGH&#x27;</td><td class="PASS">PASS</td><td>Без 5xx, правило требует уточнения</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;HIGH&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;literal_error\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;priority\&quot;],\&quot;msg\&quot;:\&quot;Input should be &#x27;low&#x27;, &#x27;medium&#x27;, &#x27;high&#x27; or &#x27;critical&#x27;\&quot;,\&quot;input\&quot;:\&quot;HIGH\&quot;,\&quot;ctx\&quot;:{\&quot;expected\&quot;:\&quot;&#x27;low&#x27;, &#x27;medium&#x27;, &#x27;high&#x27; or &#x27;critical&#x27;\&quot;}}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.priority.boundary.&#x27; high &#x27;</td><td class="PASS">PASS</td><td>Без 5xx, правило требует уточнения</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot; high &quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;literal_error\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;priority\&quot;],\&quot;msg\&quot;:\&quot;Input should be &#x27;low&#x27;, &#x27;medium&#x27;, &#x27;high&#x27; or &#x27;critical&#x27;\&quot;,\&quot;input\&quot;:\&quot; high \&quot;,\&quot;ctx\&quot;:{\&quot;expected\&quot;:\&quot;&#x27;low&#x27;, &#x27;medium&#x27;, &#x27;high&#x27; or &#x27;critical&#x27;\&quot;}}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.title.boundary.1</td><td class="PASS">PASS</td><td>2xx</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;x&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;x\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:44.075178Z\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;id\&quot;:25,\&quot;status\&quot;:\&quot;new\&quot;,\&quot;created_at\&quot;:\&quot;2026-12-12T11:18:44.535930Z\&quot;,\&quot;updated_at\&quot;:\&quot;2026-12-12T11:18:44.535930Z\&quot;}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.title.boundary.200</td><td class="PASS">PASS</td><td>2xx</td><td><pre>201</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;title\&quot;:\&quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\&quot;,\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:44.075178Z\&quot;,\&quot;author&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.missing.title</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;missing\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;title\&quot;],\&quot;msg\&quot;:\&quot;Field required\&quot;,\&quot;input\&quot;:{\&quot;description\&quot;:\&quot;HTTP-аудит РК3\&quot;,\&quot;from_department\&quot;:\&quot;Кредитный\&quot;,\&quot;to_department\&quot;:\&quot;Юридический\&quot;,\&quot;assignee\&quot;:\&quot;Исполнитель РК3\&quot;,\&quot;author\&quot;:\&quot;Автор РК3\&quot;,\&quot;priority\&quot;:\&quot;medium\&quot;,\&quot;deadline\&quot;:\&quot;2026-12-14T11:18:44.075178+00:00\&quot;}}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.extra</td><td class="PASS">PASS</td><td>Без 5xx, правило требует уточнения</td><td><pre>422</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;request&quot;: {
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;title&quot;: &quot;rk3-20bf3233cb3d&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.075178+00:00&quot;,
+    &quot;unknown&quot;: &quot;value&quot;
+  },
+  &quot;response&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;extra_forbidden\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;unknown\&quot;],\&quot;msg\&quot;:\&quot;Extra inputs are not permitted\&quot;,\&quot;input\&quot;:\&quot;value\&quot;}]}&quot;
+}</pre></details></td><td>Валидировать тело запроса до изменения состояния.</td></tr><tr><td>4</td><td>fuzz.invalid_json</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre></td><td></td></tr><tr><td>4</td><td>fuzz.empty_body</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre></td><td></td></tr><tr><td>4</td><td>fuzz.wrong_content_type</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre></td><td></td></tr><tr><td>4</td><td>fuzz.nested</td><td class="PASS">PASS</td><td>4xx</td><td><pre>422</pre></td><td></td></tr><tr><td>5</td><td>state.new.new</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-1682635aca21&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.642987Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 27,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:44.652160Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.652160Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-1682635aca21&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.642987Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 27,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:44.652160Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.652160Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.new.new</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.652160Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.652160Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.new.in_progress</td><td class="PASS">PASS</td><td>2xx и новый статус</td><td><pre>200</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-439c2d8c3fe8&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.704578Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 28,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:44.714394Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.714394Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-439c2d8c3fe8&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.704578Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 28,
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:44.714394Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.747270Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>5</td><td>state.new.on_review</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-651dee482941&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.770640Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 29,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:44.784402Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.784402Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-651dee482941&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.770640Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 29,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:44.784402Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.784402Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.new.on_review</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.784402Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.784402Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.new.done</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-4ead3fa9a084&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.849805Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 30,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:44.861807Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.861807Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-4ead3fa9a084&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.849805Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 30,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:44.861807Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.861807Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.new.done</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.861807Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.861807Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.new.rejected</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-b2d64c038eac&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.913618Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 31,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:44.924637Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.924637Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-b2d64c038eac&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.913618Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 31,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:44.924637Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.924637Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.new.rejected</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.924637Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:44.924637Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.in_progress.new</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-9e6d61a2f8e8&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.973579Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 32,
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:44.983081Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.003864Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-9e6d61a2f8e8&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:44.973579Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 32,
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:44.983081Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.003864Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.in_progress.new</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.003864Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.003864Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.in_progress.in_progress</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-d846d91798f4&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.052675Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 33,
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.061693Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.083036Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-d846d91798f4&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.052675Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 33,
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.061693Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.083036Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.in_progress.in_progress</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.083036Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.083036Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.in_progress.on_review</td><td class="PASS">PASS</td><td>2xx и новый статус</td><td><pre>200</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-ea2eccc0d7e3&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.135957Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 34,
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.147287Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.171121Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-ea2eccc0d7e3&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.135957Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 34,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.147287Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.205408Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>5</td><td>state.in_progress.done</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-f85678d41934&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.229386Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 35,
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.238630Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.259818Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-f85678d41934&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.229386Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 35,
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.238630Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.259818Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.in_progress.done</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.259818Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.259818Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.in_progress.rejected</td><td class="PASS">PASS</td><td>2xx и новый статус</td><td><pre>200</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-3c953c621760&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.308887Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 36,
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.319321Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.341619Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-3c953c621760&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.308887Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 36,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.319321Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.374397Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>5</td><td>state.on_review.new</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-77c3c70580ba&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.397976Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 37,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.407569Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.451825Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-77c3c70580ba&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.397976Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 37,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.407569Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.451825Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.on_review.new</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.451825Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.451825Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.on_review.in_progress</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-9c23331ef73b&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.499228Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 38,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.511380Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.556621Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-9c23331ef73b&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.499228Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 38,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.511380Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.556621Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.on_review.in_progress</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.556621Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.556621Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.on_review.on_review</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-337f58666174&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.605672Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 39,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.616896Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.660768Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-337f58666174&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.605672Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 39,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.616896Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.660768Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.on_review.on_review</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.660768Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.660768Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.on_review.done</td><td class="PASS">PASS</td><td>2xx и новый статус</td><td><pre>200</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-daf82826af17&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.710560Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 40,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.720117Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.767012Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-daf82826af17&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.710560Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 40,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.720117Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.807014Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>5</td><td>state.on_review.rejected</td><td class="PASS">PASS</td><td>2xx и новый статус</td><td><pre>200</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-6ba0d1c55545&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.830698Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 41,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.840002Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.884482Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-6ba0d1c55545&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.830698Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 41,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.840002Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:45.922431Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>5</td><td>state.done.new</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-af0c356617f0&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.946959Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 42,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.956363Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.024477Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-af0c356617f0&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:45.946959Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 42,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:45.956363Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.024477Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.done.new</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.024477Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.024477Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.done.in_progress</td><td class="FAIL">FAIL</td><td>4xx и неизменный объект</td><td><pre>200</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-3ef3241430a5&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.073691Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 43,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.082976Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.154280Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-3ef3241430a5&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.073691Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 43,
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.082976Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.191812Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.done.in_progress</td><td class="FAIL">FAIL</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.154280Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.191812Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.done.on_review</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-fc8395601c7c&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.216976Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 44,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.227039Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.306236Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-fc8395601c7c&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.216976Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 44,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.227039Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.306236Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.done.on_review</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.306236Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.306236Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.done.done</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-d0d2607141b3&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.362725Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 45,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.373188Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.445997Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-d0d2607141b3&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.362725Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 45,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.373188Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.445997Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.done.done</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.445997Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.445997Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.done.rejected</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-cc9ad7e4b716&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.497830Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 46,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.507232Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.579721Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-cc9ad7e4b716&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.497830Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 46,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.507232Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.579721Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.done.rejected</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.579721Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.579721Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.rejected.new</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-4f38cbaf1455&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.633708Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 47,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.642939Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.690560Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-4f38cbaf1455&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.633708Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 47,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.642939Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.690560Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.rejected.new</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.690560Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.690560Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.rejected.in_progress</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-2625ac005b34&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.739988Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 48,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.749218Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.796464Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-2625ac005b34&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.739988Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 48,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.749218Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.796464Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.rejected.in_progress</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.796464Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.796464Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.rejected.on_review</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-5cf0dffd73ef&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.846106Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 49,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.855664Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.902752Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-5cf0dffd73ef&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.846106Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 49,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.855664Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.902752Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.rejected.on_review</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.902752Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:46.902752Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.rejected.done</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-d8dd31cb2939&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.952470Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 50,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.963802Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.011975Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-d8dd31cb2939&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:46.952470Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 50,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:46.963802Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.011975Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.rejected.done</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.011975Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.011975Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>state.rejected.rejected</td><td class="PASS">PASS</td><td>4xx и неизменный объект</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-4adcc7cddfbe&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:47.062205Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 51,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:47.071699Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.121209Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-4adcc7cddfbe&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:47.062205Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 51,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:47.071699Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.121209Z&quot;
+  }
+}</pre></details></td><td>Применять граф переходов атомарно до записи изменений.</td></tr><tr><td>6</td><td>integrity.state.rejected.rejected</td><td class="PASS">PASS</td><td>Все поля снимка сохранены</td><td><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.121209Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.121209Z&quot;
+  }
+}</pre></td><td></td></tr><tr><td>5</td><td>reject.comment.in_progress</td><td class="PASS">PASS</td><td>Отклонение без комментария запрещено</td><td><pre>422</pre></td><td></td></tr><tr><td>5</td><td>reject.comment.on_review</td><td class="PASS">PASS</td><td>Отклонение без комментария запрещено</td><td><pre>422</pre></td><td></td></tr><tr><td>5</td><td>transfer.new</td><td class="PASS">PASS</td><td>Передача сбрасывает статус/исполнителя, терминальные задачи неизменяемы</td><td><pre>200</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-4c37a2a0e934&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:47.374243Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 54,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:47.383704Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.383704Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-4c37a2a0e934&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Операционный&quot;,
+    &quot;assignee&quot;: null,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:47.374243Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 54,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:47.383704Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.420193Z&quot;
+  }
+}</pre></details></td><td></td></tr><tr><td>5</td><td>transfer.in_progress</td><td class="PASS">PASS</td><td>Передача сбрасывает статус/исполнителя, терминальные задачи неизменяемы</td><td><pre>200</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-c91ae4efbc12&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:47.448899Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 55,
+    &quot;status&quot;: &quot;in_progress&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:47.458394Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.482500Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-c91ae4efbc12&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Операционный&quot;,
+    &quot;assignee&quot;: null,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:47.448899Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 55,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:47.458394Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.518447Z&quot;
+  }
+}</pre></details></td><td></td></tr><tr><td>5</td><td>transfer.on_review</td><td class="PASS">PASS</td><td>Передача сбрасывает статус/исполнителя, терминальные задачи неизменяемы</td><td><pre>200</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-1860450b1af8&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:47.543551Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 56,
+    &quot;status&quot;: &quot;on_review&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:47.553014Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.603651Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-1860450b1af8&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Операционный&quot;,
+    &quot;assignee&quot;: null,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:47.543551Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 56,
+    &quot;status&quot;: &quot;new&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:47.553014Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.641669Z&quot;
+  }
+}</pre></details></td><td></td></tr><tr><td>5</td><td>transfer.done</td><td class="PASS">PASS</td><td>Передача сбрасывает статус/исполнителя, терминальные задачи неизменяемы</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-b487407382cd&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:47.667353Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 57,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:47.676493Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.749752Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-b487407382cd&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:47.667353Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 57,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:47.676493Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.749752Z&quot;
+  }
+}</pre></details></td><td></td></tr><tr><td>5</td><td>transfer.rejected</td><td class="PASS">PASS</td><td>Передача сбрасывает статус/исполнителя, терминальные задачи неизменяемы</td><td><pre>409</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;before&quot;: {
+    &quot;title&quot;: &quot;rk3-57f93b67fb81&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:47.802955Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 58,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:47.814308Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.867835Z&quot;
+  },
+  &quot;after&quot;: {
+    &quot;title&quot;: &quot;rk3-57f93b67fb81&quot;,
+    &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+    &quot;from_department&quot;: &quot;Кредитный&quot;,
+    &quot;to_department&quot;: &quot;Юридический&quot;,
+    &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+    &quot;priority&quot;: &quot;medium&quot;,
+    &quot;deadline&quot;: &quot;2026-12-14T11:18:47.802955Z&quot;,
+    &quot;author&quot;: &quot;Автор РК3&quot;,
+    &quot;id&quot;: 58,
+    &quot;status&quot;: &quot;rejected&quot;,
+    &quot;created_at&quot;: &quot;2026-12-12T11:18:47.814308Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-12T11:18:47.867835Z&quot;
+  }
+}</pre></details></td><td></td></tr><tr><td>5</td><td>filters.department</td><td class="PASS">PASS</td><td>Список содержит созданную задачу и только подходящие записи</td><td><pre>{
+  &quot;status&quot;: 200,
+  &quot;items&quot;: 52
+}</pre></td><td></td></tr><tr><td>5</td><td>filters.status</td><td class="PASS">PASS</td><td>Список содержит созданную задачу и только подходящие записи</td><td><pre>{
+  &quot;status&quot;: 200,
+  &quot;items&quot;: 31
+}</pre></td><td></td></tr><tr><td>5</td><td>filters.priority</td><td class="PASS">PASS</td><td>Список содержит созданную задачу и только подходящие записи</td><td><pre>{
+  &quot;status&quot;: 200,
+  &quot;items&quot;: 58
+}</pre></td><td></td></tr><tr><td>5</td><td>filters.assignee</td><td class="PASS">PASS</td><td>Список содержит созданную задачу и только подходящие записи</td><td><pre>{
+  &quot;status&quot;: 200,
+  &quot;items&quot;: 58
+}</pre></td><td></td></tr><tr><td>7</td><td>concurrency.claim</td><td class="PASS">PASS</td><td>Один успех, 4xx остальных, in_progress, одна запись аудита</td><td><pre>{
+  &quot;repetitions&quot;: 20,
+  &quot;violation_rate&quot;: 0.0
+}</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;runs&quot;: [
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        409,
+        409,
+        200
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        409,
+        409,
+        200
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        409,
+        409,
+        200
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        409,
+        409,
+        200
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        409,
+        409,
+        200
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        409,
+        200,
+        409
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        200,
+        409,
+        409,
+        409,
+        409
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        409,
+        409,
+        200
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        200,
+        409,
+        409
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        200,
+        409,
+        409,
+        409
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        200,
+        409,
+        409,
+        409
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        409,
+        409,
+        200
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        409,
+        409,
+        200
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        200,
+        409,
+        409
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        200,
+        409,
+        409
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        200,
+        409,
+        409
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        200,
+        409,
+        409
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        409,
+        409,
+        200
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        409,
+        409,
+        409,
+        200,
+        409
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    },
+    {
+      &quot;codes&quot;: [
+        200,
+        409,
+        409,
+        409,
+        409
+      ],
+      &quot;status&quot;: &quot;in_progress&quot;,
+      &quot;audit_count&quot;: 1,
+      &quot;ok&quot;: true
+    }
+  ]
+}</pre></details></td><td></td></tr><tr><td>8</td><td>events.task_created</td><td class="PASS">PASS</td><td>Одно уведомление и полная запись аудита; deadline_near — уведомление</td><td><pre>{
+  &quot;notifications&quot;: 1,
+  &quot;audit&quot;: 1
+}</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;notifications&quot;: [
+    {
+      &quot;event_id&quot;: &quot;314d78c819f84f54badb218e9f8bc434&quot;,
+      &quot;task_id&quot;: 83,
+      &quot;department&quot;: &quot;Юридический&quot;,
+      &quot;recipient&quot;: &quot;Исполнитель РК3&quot;,
+      &quot;action&quot;: &quot;task_created&quot;,
+      &quot;text&quot;: &quot;Новая задача · №83 «rk3-862d0dad4be0»&quot;,
+      &quot;created_at&quot;: &quot;2026-12-12T11:18:56.761844Z&quot;,
+      &quot;id&quot;: 171,
+      &quot;is_read&quot;: false
+    }
+  ],
+  &quot;audit&quot;: [
+    {
+      &quot;event_id&quot;: &quot;314d78c819f84f54badb218e9f8bc434&quot;,
+      &quot;task_id&quot;: 83,
+      &quot;action&quot;: &quot;task_created&quot;,
+      &quot;actor&quot;: &quot;Автор РК3&quot;,
+      &quot;old_value&quot;: null,
+      &quot;new_value&quot;: {
+        &quot;title&quot;: &quot;rk3-862d0dad4be0&quot;,
+        &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+        &quot;from_department&quot;: &quot;Кредитный&quot;,
+        &quot;to_department&quot;: &quot;Юридический&quot;,
+        &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+        &quot;priority&quot;: &quot;medium&quot;,
+        &quot;deadline&quot;: &quot;2026-12-14T11:18:56.751017Z&quot;,
+        &quot;author&quot;: &quot;Автор РК3&quot;,
+        &quot;id&quot;: 83,
+        &quot;status&quot;: &quot;new&quot;,
+        &quot;created_at&quot;: &quot;2026-12-12T11:18:56.761844Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-12T11:18:56.761844Z&quot;
+      },
+      &quot;timestamp&quot;: &quot;2026-12-12T11:18:56.761844Z&quot;,
+      &quot;id&quot;: 171
+    }
+  ]
+}</pre></details></td><td>Обеспечить доставку и идемпотентность по event_id.</td></tr><tr><td>8</td><td>events.status_changed</td><td class="PASS">PASS</td><td>Одно уведомление и полная запись аудита; deadline_near — уведомление</td><td><pre>{
+  &quot;notifications&quot;: 1,
+  &quot;audit&quot;: 1
+}</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;notifications&quot;: [
+    {
+      &quot;event_id&quot;: &quot;34486461d3bf4e77acaff76b040e3694&quot;,
+      &quot;task_id&quot;: 84,
+      &quot;department&quot;: &quot;Юридический&quot;,
+      &quot;recipient&quot;: &quot;Исполнитель РК3&quot;,
+      &quot;action&quot;: &quot;status_changed&quot;,
+      &quot;text&quot;: &quot;Статус изменён · №84 «rk3-d73b4c818d24»&quot;,
+      &quot;created_at&quot;: &quot;2026-12-12T11:18:57.130812Z&quot;,
+      &quot;id&quot;: 173,
+      &quot;is_read&quot;: false
+    }
+  ],
+  &quot;audit&quot;: [
+    {
+      &quot;event_id&quot;: &quot;34486461d3bf4e77acaff76b040e3694&quot;,
+      &quot;task_id&quot;: 84,
+      &quot;action&quot;: &quot;status_changed&quot;,
+      &quot;actor&quot;: &quot;Автор РК3&quot;,
+      &quot;old_value&quot;: {
+        &quot;title&quot;: &quot;rk3-d73b4c818d24&quot;,
+        &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+        &quot;from_department&quot;: &quot;Кредитный&quot;,
+        &quot;to_department&quot;: &quot;Юридический&quot;,
+        &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+        &quot;priority&quot;: &quot;medium&quot;,
+        &quot;deadline&quot;: &quot;2026-12-14T11:18:57.091329Z&quot;,
+        &quot;author&quot;: &quot;Автор РК3&quot;,
+        &quot;id&quot;: 84,
+        &quot;status&quot;: &quot;new&quot;,
+        &quot;created_at&quot;: &quot;2026-12-12T11:18:57.102993Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-12T11:18:57.102993Z&quot;
+      },
+      &quot;new_value&quot;: {
+        &quot;title&quot;: &quot;rk3-d73b4c818d24&quot;,
+        &quot;description&quot;: &quot;HTTP-аудит РК3&quot;,
+        &quot;from_department&quot;: &quot;Кредитный&quot;,
+        &quot;to_department&quot;: &quot;Юридический&quot;,
+        &quot;assignee&quot;: &quot;Исполнитель РК3&quot;,
+        &quot;priority&quot;: &quot;medium&quot;,
+        &quot;deadline&quot;: &quot;2026-12-14T11:18:57.091329Z&quot;,
+        &quot;author&quot;: &quot;Автор РК3&quot;,
+        &quot;id&quot;: 84,
+        &quot;status&quot;: &quot;in_progress&quot;,
+        &quot;created_at&quot;: &quot;2026-12-12T11:18:57.102993Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-12T11:18:57.130812Z&quot;
+      },
+      &quot;timestamp&quot;: &quot;2026-12-12T11:18:57.130812Z&quot;,
+      &quot;id&quot;: 173
+    }
+  ]
+}</pre></details></td><td>Обеспечить доставку и идемпотентность по event_id.</td></tr><tr><td>8</td><td>events.deadline_near</td><td class="PASS">PASS</td><td>Одно уведомление и полная запись аудита; deadline_near — уведомление</td><td><pre>{
+  &quot;notifications&quot;: 1,
+  &quot;audit&quot;: 0
+}</pre><details><summary>Наблюдения HTTP</summary><pre>{
+  &quot;notifications&quot;: [
+    {
+      &quot;event_id&quot;: &quot;7bf45d0387fe6debd22638e18010550bf143ad519e0d577701a766a4d05bf1c8&quot;,
+      &quot;task_id&quot;: 85,
+      &quot;department&quot;: &quot;Юридический&quot;,
+      &quot;recipient&quot;: &quot;Исполнитель РК3&quot;,
+      &quot;action&quot;: &quot;deadline_near&quot;,
+      &quot;text&quot;: &quot;Приближается срок · №85 «rk3-0da696a49a65»&quot;,
+      &quot;created_at&quot;: &quot;2026-12-12T11:18:57.650313Z&quot;,
+      &quot;id&quot;: 175,
+      &quot;is_read&quot;: false
+    }
+  ],
+  &quot;audit&quot;: []
+}</pre></details></td><td>Обеспечить доставку и идемпотентность по event_id.</td></tr><tr><td>8</td><td>notifications.read</td><td class="PASS">PASS</td><td>Прочитанность сохраняется</td><td><pre>200</pre></td><td></td></tr><tr><td>8</td><td>audit.filter_actor</td><td class="PASS">PASS</td><td>Фильтр actor возвращает записи выбранного автора</td><td><pre>{
+  &quot;status&quot;: 200,
+  &quot;items&quot;: 176
+}</pre></td><td></td></tr><tr><td>9</td><td>performance.task./health</td><td class="PASS">PASS</td><td>Не менее 50 ответов 200; медиана и P95</td><td><pre>{
+  &quot;samples&quot;: 50,
+  &quot;median_ms&quot;: 1.977,
+  &quot;p95_ms&quot;: 2.63,
+  &quot;non_200&quot;: 0
+}</pre></td><td></td></tr><tr><td>9</td><td>performance.task./tasks</td><td class="PASS">PASS</td><td>Не менее 50 ответов 200; медиана и P95</td><td><pre>{
+  &quot;samples&quot;: 50,
+  &quot;median_ms&quot;: 14.445,
+  &quot;p95_ms&quot;: 17.03,
+  &quot;non_200&quot;: 0
+}</pre></td><td></td></tr><tr><td>9</td><td>performance.notification./health</td><td class="PASS">PASS</td><td>Не менее 50 ответов 200; медиана и P95</td><td><pre>{
+  &quot;samples&quot;: 50,
+  &quot;median_ms&quot;: 1.86,
+  &quot;p95_ms&quot;: 2.211,
+  &quot;non_200&quot;: 0
+}</pre></td><td></td></tr><tr><td>9</td><td>performance.audit./health</td><td class="PASS">PASS</td><td>Не менее 50 ответов 200; медиана и P95</td><td><pre>{
+  &quot;samples&quot;: 50,
+  &quot;median_ms&quot;: 1.96,
+  &quot;p95_ms&quot;: 2.446,
+  &quot;non_200&quot;: 0
+}</pre></td><td></td></tr><tr><td>10</td><td>policy.revocation</td><td class="POLICY_FAIL">POLICY_FAIL</td><td>Старый JWT получает 401/403</td><td><pre>{
+  &quot;before&quot;: 200,
+  &quot;after&quot;: 200
+}</pre></td><td></td></tr></tbody></table></html>

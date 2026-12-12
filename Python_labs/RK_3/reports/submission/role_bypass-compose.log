@@ -1,0 +1,146 @@
+ Image rk3-disposable-task Building 
+ Image rk3-disposable-notification Building 
+ Image rk3-disposable-audit Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.79kB done
+#1 DONE 0.0s
+
+#2 [audit internal] load build definition from Dockerfile
+#2 transferring dockerfile: 295B done
+#2 DONE 0.0s
+
+#3 [task internal] load build definition from Dockerfile
+#3 transferring dockerfile: 292B done
+#3 DONE 0.0s
+
+#4 [notification internal] load build definition from Dockerfile
+#4 transferring dockerfile: 316B done
+#4 DONE 0.0s
+
+#5 [notification internal] load metadata for docker.io/library/python:3.11-slim
+#5 DONE 0.4s
+
+#6 [task internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [notification internal] load build context
+#7 transferring context: 9.63kB done
+#7 DONE 0.0s
+
+#8 [task internal] load build context
+#8 transferring context: 12.80kB done
+#8 DONE 0.0s
+
+#9 [audit internal] load build context
+#9 transferring context: 1.55kB done
+#9 DONE 0.0s
+
+#10 [audit 1/6] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#10 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#10 DONE 0.0s
+
+#11 [notification 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#11 CACHED
+
+#12 [notification 5/6] COPY common common
+#12 CACHED
+
+#13 [notification 3/6] COPY requirements.txt .
+#13 CACHED
+
+#14 [audit 3/6] COPY requirements.txt .
+#14 CACHED
+
+#15 [audit 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#15 CACHED
+
+#16 [audit 5/6] COPY common common
+#16 CACHED
+
+#17 [notification 6/6] COPY notification_service notification_service
+#17 CACHED
+
+#18 [audit 6/6] COPY audit_service audit_service
+#18 CACHED
+
+#19 [task 2/6] WORKDIR /app
+#19 CACHED
+
+#20 [task 3/6] COPY requirements.txt .
+#20 CACHED
+
+#21 [task 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#21 CACHED
+
+#22 [task 5/6] COPY common common
+#22 CACHED
+
+#23 [task 6/6] COPY task_service task_service
+#23 CACHED
+
+#24 [audit] exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:a1fbbef576aa4bed9af8f0143e00a825de904df3251db6d7a3f53b65dbb1fcf6 done
+#24 exporting config sha256:5a7991db943989fc3d03f4d3eaa52ad20857431e26d44fccde00b787aa9a31fb done
+#24 exporting attestation manifest sha256:d88b3afc9eaed5a5850bcc9a198024ecacb35102eb14ad2beb2ab36ebcb0a27d 0.0s done
+#24 exporting manifest list sha256:fc60d69b85df3568398c71d06b85df057f0bfc1f9589d7fdac15c1a10d42ec8d 0.0s done
+#24 naming to docker.io/library/rk3-disposable-audit:latest done
+#24 unpacking to docker.io/library/rk3-disposable-audit:latest done
+#24 DONE 0.1s
+
+#25 [notification] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:89ccf4ec2014bbb8741c06f76f55c246d5c08eef6537fdeb9643b2e23ce8ac7d done
+#25 exporting config sha256:5737926b0d8708f986d8564d7cf588aaff01b1950b1ffbbe4a2e649610a77a3d done
+#25 exporting attestation manifest sha256:d7b2c2f66541167df6faf1dd378a3daf5e97f2530985cc58db0aecf55433e1a1 0.0s done
+#25 exporting manifest list sha256:91e989640c623806215b10899cf91c1c62b92c1ec5afeeef31da234a18736261 0.0s done
+#25 naming to docker.io/library/rk3-disposable-notification:latest done
+#25 unpacking to docker.io/library/rk3-disposable-notification:latest done
+#25 DONE 0.1s
+
+#26 [task] exporting to image
+#26 exporting layers done
+#26 exporting manifest sha256:326727b5a8805e989a02f03ce87d06bfb4890fc2a715db8a5aad78b888dd7c2a 0.0s done
+#26 exporting config sha256:119dadb22fe61d163d055a3d9a6fdc608e79d1312c2adc325722c1c99d85297b 0.0s done
+#26 exporting attestation manifest sha256:cd4901b7be3cf17deee2636a47f3196e0bff19dc1c768dfbe3725641f06ed6e3 0.0s done
+#26 exporting manifest list sha256:fdcf7494d7fd2eeb058974a06771d891c6271771091ac95ed51f4ed735061e33 done
+#26 naming to docker.io/library/rk3-disposable-task:latest done
+#26 unpacking to docker.io/library/rk3-disposable-task:latest 0.0s done
+#26 DONE 0.1s
+
+#27 [notification] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#28 [audit] resolving provenance for metadata file
+#28 DONE 0.0s
+
+#29 [task] resolving provenance for metadata file
+#29 DONE 0.0s
+ Image rk3-disposable-audit Built 
+ Image rk3-disposable-notification Built 
+ Image rk3-disposable-task Built 
+ Volume rk3-disposable_task_data Creating 
+ Volume rk3-disposable_audit_data Creating 
+ Volume rk3-disposable_notification_data Creating 
+ Network rk3-disposable_bank_net Creating 
+ Volume rk3-disposable_task_data Created 
+ Volume rk3-disposable_audit_data Created 
+ Volume rk3-disposable_notification_data Created 
+ Network rk3-disposable_bank_net Created 
+ Container rk3-disposable-audit-1 Creating 
+ Container rk3-disposable-notification-1 Creating 
+ Container rk3-disposable-notification-1 Created 
+ Container rk3-disposable-audit-1 Created 
+ Container rk3-disposable-task-1 Creating 
+ Container rk3-disposable-task-1 Created 
+ Container rk3-disposable-audit-1 Starting 
+ Container rk3-disposable-notification-1 Starting 
+ Container rk3-disposable-audit-1 Started 
+ Container rk3-disposable-audit-1 Waiting 
+ Container rk3-disposable-notification-1 Started 
+ Container rk3-disposable-notification-1 Waiting 
+ Container rk3-disposable-audit-1 Healthy 
+ Container rk3-disposable-notification-1 Healthy 
+ Container rk3-disposable-task-1 Starting 
+ Container rk3-disposable-task-1 Started 

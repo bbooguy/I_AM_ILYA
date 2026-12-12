@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<title>РК-3 · HTTP-аудит</title><style>
+body{font:15px/1.5 system-ui;margin:2rem;color:#203449;background:#f3f5f8}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:white;font-size:14px}
+td,th{border:1px solid #cbd6df;padding:.5rem;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+th:nth-child(1){width:6%}th:nth-child(2){width:22%}th:nth-child(3){width:14%}
+th:nth-child(4){width:19%}th:nth-child(5){width:25%}th:nth-child(6){width:14%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:40rem}
+.PASS{color:#176442}.FAIL,.POLICY_FAIL{color:#a22626}.SKIP{color:#665619}.ERROR{color:#8546a0}
+</style><h1>Проверка внешнего HTTP API</h1><p>{&quot;PASS&quot;: 2, &quot;OBSERVATION&quot;: 2}</p>
+<table><thead><tr><th>Модуль</th><th>Проверка</th><th>Вердикт</th><th>Ожидание</th>
+<th>Ответ и данные</th><th>Рекомендация</th></tr></thead><tbody><tr><td>8</td><td>outage.notification</td><td class="PASS">PASS</td><td>Task отвечает без 5xx при остановленном зависимом сервисе</td><td><pre>{
+  &quot;create&quot;: 201,
+  &quot;health&quot;: 200,
+  &quot;seconds&quot;: 0.5440985410004942
+}</pre></td><td></td></tr><tr><td>8</td><td>redelivery.notification</td><td class="OBSERVATION">OBSERVATION</td><td>Повторная доставка не обязательна</td><td><pre>{
+  &quot;entries_after_restart&quot;: 0
+}</pre></td><td></td></tr><tr><td>8</td><td>outage.audit</td><td class="PASS">PASS</td><td>Task отвечает без 5xx при остановленном зависимом сервисе</td><td><pre>{
+  &quot;create&quot;: 201,
+  &quot;health&quot;: 200,
+  &quot;seconds&quot;: 0.5310329999992973
+}</pre></td><td></td></tr><tr><td>8</td><td>redelivery.audit</td><td class="OBSERVATION">OBSERVATION</td><td>Повторная доставка не обязательна</td><td><pre>{
+  &quot;entries_after_restart&quot;: 0
+}</pre></td><td></td></tr></tbody></table></html>

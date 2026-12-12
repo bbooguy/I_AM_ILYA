@@ -1,0 +1,66 @@
+{
+  "original": {
+    "counts": {
+      "PASS": 130,
+      "SKIP": 10,
+      "FAIL": 1,
+      "POLICY_FAIL": 1
+    },
+    "exit_code": 2,
+    "startup_seconds_including_build": 11.626940166999702
+  },
+  "role_bypass": {
+    "counts": {
+      "PASS": 129,
+      "FAIL": 2,
+      "SKIP": 10,
+      "POLICY_FAIL": 1
+    },
+    "exit_code": 2,
+    "startup_seconds_including_build": 12.163458791000267
+  },
+  "closed_reopen": {
+    "counts": {
+      "PASS": 128,
+      "SKIP": 10,
+      "FAIL": 3,
+      "POLICY_FAIL": 1
+    },
+    "exit_code": 2,
+    "startup_seconds_including_build": 11.768556250000074
+  },
+  "mutation_metrics": {
+    "detected": {
+      "role_bypass": true,
+      "closed_reopen": true
+    },
+    "recall": 1.0,
+    "false_positive_rate": null,
+    "false_positive_note": "Нужна независимая разметка оригинального стенда; FAIL оригинала не равен ложному срабатыванию."
+  },
+  "stand_kind": "task6 plus explicit Directory/JWT extension",
+  "mutations": {
+    "role_bypass": {
+      "file": "task_service/services.py",
+      "old": "if data.status == \"done\" and data.actor not in (",
+      "new": "if False and data.status == \"done\" and data.actor not in (",
+      "target": [
+        "access.assignee.done",
+        "access.outsider.done"
+      ]
+    },
+    "closed_reopen": {
+      "file": "task_service/services.py",
+      "old": "\"done\": set(),",
+      "new": "\"done\": {\"in_progress\"},",
+      "target": [
+        "state.done.in_progress"
+      ]
+    }
+  },
+  "stand_source": "/Users/user/I_AM_ILYA/Python_labs/task6",
+  "source_hashes": {
+    "docker-compose.yml": "dde928ee7781b2b0487831ea10cc6c619f35af32f205698c9b49aeccaed71088",
+    "task_service/services.py": "2ef59572b5ff8953b5c959aa0ab68fcd9337432b8f40bfa292256cefb432cd5f"
+  }
+}
